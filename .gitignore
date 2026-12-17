@@ -1,0 +1,22 @@
+# Dependencias
+node_modules/
+
+# Compilación y reportes de cobertura
+dist/
+coverage/
+coverage-e2e/
+.nyc_output/
+
+# Artefactos de ejecución de Cypress
+cypress/screenshots/
+cypress/videos/
+
+# Variables de entorno locales
+.env
+.env.local
+.env.*.local
+
+# Registros y sistema operativo
+npm-debug.log*
+.DS_Store
+Thumbs.db
