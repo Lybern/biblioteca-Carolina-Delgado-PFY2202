@@ -2,7 +2,7 @@
 // Catálogo semilla de libros de la Biblioteca "Lecturas para Todos".
 // Incluye 32 títulos distribuidos en los 6 géneros literarios oficiales.
 // El género "Ficción" contiene 12 libros en origen para verificar y demostrar
-// explícitamente el límite máximo reglamentario de 10 libros por género.
+// explícitamente el límite máximo de 10 libros por género en el catálogo.
 // Las copias prestadas y disponibles se derivan dinámicamente desde
 // prestamosSemilla.js para asegurar consistencia exacta entre REST y GraphQL.
 // ---------------------------------------------------------------------------

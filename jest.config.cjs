@@ -1,8 +1,8 @@
 // ---------------------------------------------------------------------------
 // Configuración de Jest para pruebas unitarias e integración.
 // Emplea jest-fixed-jsdom para compatibilidad con globales Web de MSW v2 y
-// Apollo Client v4, con umbrales exigentes (90 % líneas/sentencias/funciones,
-// muy por encima del 70 % mínimo solicitado en la rúbrica).
+// Apollo Client v4, con umbrales globales de calidad (90 % en sentencias,
+// funciones y líneas, y 80 % en ramas) para prevenir regresiones de cobertura.
 // ---------------------------------------------------------------------------
 module.exports = {
   testEnvironment: 'jest-fixed-jsdom',

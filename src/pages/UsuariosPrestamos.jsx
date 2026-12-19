@@ -17,8 +17,8 @@ import { coincideAlgunCampo, normalizarTexto } from '../utils/texto';
 
 // ---------------------------------------------------------------------------
 // Página: Visualización de Usuarios y Libros Prestados (GraphQL).
-// Cumple RF-1 mostrando nombre del usuario, detalles del libro prestado
-// (título, autor, ISBN) y fechas de préstamo y devolución mediante Apollo Client.
+// Despliega cada socio junto con sus libros prestados (título, autor, ISBN)
+// y las fechas de préstamo y devolución mediante Apollo Client.
 // Los filtros de búsqueda y estado se persisten en localStorage vía Zustand.
 // ---------------------------------------------------------------------------
 

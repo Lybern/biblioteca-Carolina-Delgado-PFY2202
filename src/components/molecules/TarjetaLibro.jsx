@@ -6,7 +6,7 @@ import IndicadorCopias from './IndicadorCopias';
 
 // ---------------------------------------------------------------------------
 // Molécula: Tarjeta de libro del catálogo (REST).
-// Muestra detalles obligatorios (título, autor, ISBN, género), copias prestadas
+// Muestra los datos clave del ejemplar (título, autor, ISBN, género), copias prestadas
 // y disponibles, usuarios que mantienen copias actualmente prestadas y acceso
 // a la ficha detallada GraphQL y a la lista global de consulta rápida.
 // ---------------------------------------------------------------------------

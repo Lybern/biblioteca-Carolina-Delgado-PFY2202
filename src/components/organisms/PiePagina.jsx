@@ -10,8 +10,7 @@ export default function PiePagina() {
           Biblioteca &ldquo;Lecturas para Todos&rdquo; — Panel de Consulta
         </p>
         <p className="m-0">
-          Desarrollo Frontend II (PFY2202) · React, Tailwind CSS, Zustand, MSW,
-          REST y GraphQL
+          © 2026 Lecturas para Todos · Catálogo, Disponibilidad y Préstamos
         </p>
       </div>
     </footer>

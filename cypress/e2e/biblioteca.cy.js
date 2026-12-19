@@ -1,6 +1,6 @@
 // ---------------------------------------------------------------------------
 // Suite End-to-End (Cypress 16) para Biblioteca "Lecturas para Todos".
-// Ocho flujos independientes y atómicos que cubren el 100 % de los requisitos:
+// Ocho flujos independientes y atómicos que cubren los flujos principales:
 // entrada directa sin login, MSW activo, REST con tope de 10 libros por género,
 // GraphQL de usuarios/préstamos y fichas detalladas, persistencia Zustand en
 // localStorage, contingencias REST/GraphQL, vista móvil y rutas 404.
@@ -48,7 +48,7 @@ describe('Biblioteca Lecturas para Todos — Pruebas E2E', () => {
       .should('be.visible')
       .and('contain', 'máximo permitido de 10 libros por género');
 
-    // Valida detalles obligatorios de "Cien años de soledad" (0 disponibles, 2 prestadas)
+    // Valida los datos completos de "Cien años de soledad" (0 disponibles, 2 prestadas)
     cy.contains('[data-testid="libro-titulo"]', 'Cien años de soledad')
       .closest('[data-testid="libro-card"]')
       .within(() => {

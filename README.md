@@ -1,14 +1,14 @@
 # Biblioteca "Lecturas para Todos" — Sistema de Consulta y Préstamos
 
-Aplicación web desarrollada con **React 19**, **Vite** y **Tailwind CSS** para la Evaluación Final Transversal (Semana 9 — PFY2202). Organizada bajo **Atomic Design completo** (átomos, moléculas, organismos, plantillas y páginas), integra enrutamiento declarativo con **React Router v7 (`react-router`)** mediante Layout Route (`<Outlet />`), estado global con **Zustand** persistido en `localStorage`, servicios simulados **REST** y **GraphQL** con **Mock Service Worker (MSW v2)** y **Apollo Client v4**, análisis estático con **ESLint**, pruebas unitarias e integración con **Jest + React Testing Library** y pruebas End-to-End con **Cypress 16** con reporte real de cobertura.
+Aplicación web desarrollada con **React 19**, **Vite** y **Tailwind CSS** para la gestión y consulta del catálogo, la disponibilidad de copias y los préstamos activos de la biblioteca **"Lecturas para Todos"**. Organizada bajo **Atomic Design completo** (átomos, moléculas, organismos, plantillas y páginas), integra enrutamiento declarativo con **React Router v7 (`react-router`)** mediante Layout Route (`<Outlet />`), estado global con **Zustand** persistido en `localStorage`, servicios simulados **REST** y **GraphQL** con **Mock Service Worker (MSW v2)** y **Apollo Client v4**, análisis estático con **ESLint**, pruebas unitarias e integración con **Jest + React Testing Library** y pruebas End-to-End con **Cypress 16** con reporte real de cobertura.
 
 * **Repositorio público:** [https://github.com/Lybern/biblioteca-Carolina-Delgado-PFY2202](https://github.com/Lybern/biblioteca-Carolina-Delgado-PFY2202)
 
 ---
 
-## Alcance Funcional del Caso
+## Funcionalidades Principales
 
-La aplicación responde a los requerimientos de la biblioteca **"Lecturas para Todos"**:
+La aplicación ofrece consulta directa y estructurada para la biblioteca **"Lecturas para Todos"**:
 
 1. **Acceso directo sin login:** el sistema abre directamente en la portada principal (`/`) sin pantalla de autenticación.
 2. **Operación de solo lectura:** el sistema lista, filtra, ordena y relaciona información del catálogo y préstamos; no incluye operaciones de creación, modificación ni eliminación de registros sobre el backend.
@@ -127,26 +127,26 @@ El store `src/store/useBibliotecaStore.js` utiliza el middleware `persist` de Zu
 ### 1. Pruebas Unitarias e Integración (`npm run test:coverage`)
 * **Herramientas:** Jest + React Testing Library + `jest-fixed-jsdom` + MSW `setupServer({ onUnhandledRequest: 'error' })`.
 * **Organización:** 1 archivo de prueba dedicado por componente, hook, store, utilidad, servicio y página (**34 suites, 68 pruebas aprobadas**).
-* **Umbral requerido en rúbrica:** > 70 % (configurado en `jest.config.cjs` al 90 %).
+* **Umbral global configurado:** 90 % en sentencias, funciones y líneas (`80 %` en ramas) en `jest.config.cjs`.
 
-| Métrica Unitaria | Cobertura Alcanzada | Requisito Rúbrica |
+| Métrica Unitaria | Cobertura Alcanzada | Umbral Configurado |
 | :--- | ---: | ---: |
-| Sentencias (`Stmts`) | **97,91 %** | > 70 % |
-| Funciones (`Funcs`) | **98,11 %** | > 70 % |
-| Líneas (`Lines`) | **97,80 %** | > 70 % |
-| Ramas (`Branch`) | **89,65 %** | > 70 % |
+| Sentencias (`Stmts`) | **97,91 %** | >= 90 % |
+| Funciones (`Funcs`) | **98,11 %** | >= 90 % |
+| Líneas (`Lines`) | **97,80 %** | >= 90 % |
+| Ramas (`Branch`) | **89,65 %** | >= 80 % |
 
 ### 2. Pruebas End-to-End (`npm run cy:coverage`)
 * **Herramientas:** Cypress 16 + `start-server-and-test` + instrumentación condicional Istanbul (`istanbul-lib-instrument` + `nyc`).
 * **Suite (`cypress/e2e/biblioteca.cy.js`):** **8 pruebas E2E independientes** que verifican portada sin login y MSW activo, límite de 10 libros en `Ficción`, copias y prestatarios, usuarios y préstamos GraphQL, navegación cruzada a fichas detalladas, persistencia Zustand en `localStorage` tras `cy.reload()`, errores REST (`404`/`500`) y GraphQL, vista móvil (`390 × 844`) y rutas `404`.
-* **Umbral requerido en rúbrica:** > 50 % (verificado automáticamente por `.nycrc.json`).
+* **Umbral global configurado:** 50 % mínimo verificado automáticamente por `.nycrc.json`.
 
-| Métrica E2E (Cypress + NYC) | Cobertura Alcanzada | Requisito Rúbrica |
+| Métrica E2E (Cypress + NYC) | Cobertura Alcanzada | Umbral Configurado |
 | :--- | ---: | ---: |
-| Sentencias (`Stmts`) | **86,76 %** | > 50 % |
-| Funciones (`Funcs`) | **86,79 %** | > 50 % |
-| Líneas (`Lines`) | **87,08 %** | > 50 % |
-| Ramas (`Branch`) | **71,65 %** | > 50 % |
+| Sentencias (`Stmts`) | **86,76 %** | >= 50 % |
+| Funciones (`Funcs`) | **86,79 %** | >= 50 % |
+| Líneas (`Lines`) | **87,08 %** | >= 50 % |
+| Ramas (`Branch`) | **71,65 %** | >= 50 % |
 
 ---
 

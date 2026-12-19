@@ -11,7 +11,7 @@ import UsuariosPrestamos from './pages/UsuariosPrestamos';
 // Definición declarativa de rutas con react-router v7.
 // Emplea una Layout Route (PlantillaPrincipal con <Outlet />) para separar
 // limpiamente la estructura visual compartida de la tabla de rutas SPA.
-// Entrada directa sin pantalla de login conforme al alcance del caso.
+// Acceso directo a la portada principal sin pantalla de inicio de sesión.
 // ---------------------------------------------------------------------------
 
 export default function App() {
