@@ -15,7 +15,8 @@
     "cy:open": "cypress open",
     "cy:run": "cypress run",
     "cy:run:servidor": "start-server-and-test dev http://localhost:5173 cy:run",
-    "cy:coverage": "start-server-and-test dev:coverage http://localhost:5173 cy:run",
+    "cy:report": "nyc report && nyc check-coverage",
+    "cy:coverage": "start-server-and-test dev:coverage http://localhost:5173 cy:run && npm run cy:report",
     "dev:coverage": "cross-env CYPRESS_COVERAGE=true vite"
   },
   "dependencies": {
@@ -30,7 +31,6 @@
     "@babel/core": "^7.29.17",
     "@babel/preset-env": "^7.29.17",
     "@babel/preset-react": "^7.29.17",
-    "@cypress/code-coverage": "^3.14.0",
     "@eslint/js": "^10.0.1",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
