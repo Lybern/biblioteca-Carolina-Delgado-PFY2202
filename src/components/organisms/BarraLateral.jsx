@@ -17,6 +17,9 @@ export default function BarraLateral() {
   const librosConsultaRapida = useBibliotecaStore(
     (state) => state.librosConsultaRapida
   );
+  const alternarConsultaRapida = useBibliotecaStore(
+    (state) => state.alternarConsultaRapida
+  );
   const limpiarConsultaRapida = useBibliotecaStore(
     (state) => state.limpiarConsultaRapida
   );
@@ -107,17 +110,29 @@ export default function BarraLateral() {
               <li
                 key={libro.id}
                 data-testid="item-consulta-rapida"
-                className="rounded-lg border border-slate-100 bg-slate-50 px-3 py-2"
+                className="rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 flex items-start justify-between gap-2"
               >
-                <Link
-                  to={construirRuta(`/libros/${libro.id}`)}
-                  className="block text-xs font-bold text-indigo-900 hover:underline no-underline truncate"
+                <div className="min-w-0 flex-1">
+                  <Link
+                    to={construirRuta(`/libros/${libro.id}`)}
+                    className="block text-xs font-bold text-indigo-900 hover:underline no-underline truncate"
+                  >
+                    {libro.titulo}
+                  </Link>
+                  <p className="text-[11px] text-slate-500 m-0 truncate">
+                    {libro.autor} · {libro.genero}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => alternarConsultaRapida(libro)}
+                  aria-label={`Quitar ${libro.titulo} de consulta rápida`}
+                  data-testid={`btn-quitar-consulta-${libro.id}`}
+                  className="flex-shrink-0 rounded-md px-1.5 py-0.5 text-xs font-bold text-slate-400 hover:bg-slate-200 hover:text-slate-700 bg-transparent border-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                 >
-                  {libro.titulo}
-                </Link>
-                <p className="text-[11px] text-slate-500 m-0 truncate">
-                  {libro.autor} · {libro.genero}
-                </p>
+                  ×
+                </button>
               </li>
             ))}
           </ul>

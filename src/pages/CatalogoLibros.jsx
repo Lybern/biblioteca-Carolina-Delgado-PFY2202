@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Boton from '../components/atoms/Boton';
 import AlertaError from '../components/molecules/AlertaError';
 import BarraFiltrosLibros from '../components/molecules/BarraFiltrosLibros';
@@ -7,6 +7,7 @@ import GrillaLibros from '../components/organisms/GrillaLibros';
 import {
   GENEROS_LITERARIOS,
   MAX_LIBROS_POR_GENERO,
+  OPCION_TODOS,
 } from '../constants/biblioteca';
 import { useModoDebug } from '../hooks/useModoDebug';
 import { obtenerLibros } from '../services/bibliotecaService';
@@ -56,83 +57,93 @@ export default function CatalogoLibros() {
     (state) => state.alternarConsultaRapida
   );
 
-  const [respuestaCatalogo, setRespuestaCatalogo] = useState({
-    libros: [],
-    totalEnGenero: 0,
-    limitePorGenero: MAX_LIBROS_POR_GENERO,
-    limiteAplicado: false,
-    generoAplicado: generoSeleccionado,
-    generosDisponibles: [...GENEROS_LITERARIOS],
-  });
-  const [cargando, setCargando] = useState(true);
-  const [error, setError] = useState('');
-  const [codigoError, setCodigoError] = useState(null);
-  const [solicitudConfig, setSolicitudConfig] = useState({
-    tipoError: '',
-    tick: 0,
-  });
+  // Vincula la simulación de error al género vigente: si el género cambia desde
+  // cualquier componente (ej. Restablecer sesión en BarraLateral), el error se
+  // descarta automáticamente y se realiza una consulta limpia.
+  const [simulacionError, setSimulacionError] = useState(null);
+  const [intento, setIntento] = useState(0);
 
-  const abortControllerRef = useRef(null);
+  const tipoErrorActivo =
+    simulacionError && simulacionError.genero === generoSeleccionado
+      ? simulacionError.tipoError
+      : '';
+  const claveSolicitud = `${generoSeleccionado}|${tipoErrorActivo}|${intento}`;
+
+  const [estadoSolicitud, setEstadoSolicitud] = useState({
+    claveResuelta: '',
+    datos: {
+      libros: [],
+      totalEnGenero: 0,
+      limitePorGenero: MAX_LIBROS_POR_GENERO,
+      limiteAplicado: false,
+      generoAplicado: generoSeleccionado,
+      generosDisponibles: [...GENEROS_LITERARIOS],
+    },
+    error: '',
+    codigoError: null,
+  });
 
   useEffect(() => {
-    if (abortControllerRef.current) {
-      abortControllerRef.current.abort();
-    }
-
     const controlador = new AbortController();
-    abortControllerRef.current = controlador;
 
     obtenerLibros({
       genero: generoSeleccionado,
-      tipoError: solicitudConfig.tipoError,
+      tipoError: tipoErrorActivo,
       signal: controlador.signal,
     })
       .then((datos) => {
-        setRespuestaCatalogo(datos);
+        setEstadoSolicitud({
+          claveResuelta: claveSolicitud,
+          datos,
+          error: '',
+          codigoError: null,
+        });
       })
       .catch((err) => {
         if (err?.name === 'AbortError') {
           return;
         }
-        setError(err.message);
-        setCodigoError(err.status || 500);
-      })
-      .finally(() => {
-        if (!controlador.signal.aborted) {
-          setCargando(false);
-        }
+        setEstadoSolicitud((prev) => ({
+          ...prev,
+          claveResuelta: claveSolicitud,
+          error: err.message,
+          codigoError: err.status || 500,
+        }));
       });
 
     return () => {
       controlador.abort();
     };
-  }, [generoSeleccionado, solicitudConfig]);
+  }, [generoSeleccionado, tipoErrorActivo, claveSolicitud]);
+
+  const cargando = estadoSolicitud.claveResuelta !== claveSolicitud;
+  const respuestaCatalogo = estadoSolicitud.datos;
+  const error = cargando ? '' : estadoSolicitud.error;
+  const codigoError = cargando ? null : estadoSolicitud.codigoError;
 
   const solicitarCatalogo = (tipoError = '') => {
-    setCargando(true);
-    setError('');
-    setCodigoError(null);
-    setSolicitudConfig((prev) => ({ tipoError, tick: prev.tick + 1 }));
+    setSimulacionError(
+      tipoError ? { genero: generoSeleccionado, tipoError } : null
+    );
+    setIntento((prev) => prev + 1);
   };
 
   const manejarSeleccionGenero = (nuevoGenero) => {
     if (nuevoGenero === generoSeleccionado && !error) {
       return;
     }
-    setCargando(true);
-    setError('');
-    setCodigoError(null);
-    setSolicitudConfig((prev) => ({ tipoError: '', tick: prev.tick }));
+    setSimulacionError(null);
+    if (nuevoGenero === generoSeleccionado) {
+      setIntento((prev) => prev + 1);
+      return;
+    }
     setGeneroSeleccionado(nuevoGenero);
   };
 
   const manejarLimpiarFiltros = () => {
-    const cambiaGenero = generoSeleccionado !== 'Todos';
-    if (cambiaGenero || error) {
-      setCargando(true);
-      setError('');
-      setCodigoError(null);
-      setSolicitudConfig((prev) => ({ tipoError: '', tick: prev.tick + 1 }));
+    setSimulacionError(null);
+    if (generoSeleccionado === OPCION_TODOS && error) {
+      setIntento((prev) => prev + 1);
     }
     limpiarFiltrosLibros();
   };
@@ -155,23 +166,23 @@ export default function CatalogoLibros() {
       );
     });
 
+    const compararTitulos = (a, b) =>
+      (a.titulo || '').localeCompare(b.titulo || '', 'es');
+
     if (ordenLibros === 'disponibles') {
       return filtrados.toSorted(
         (a, b) =>
-          b.copiasDisponibles - a.copiasDisponibles ||
-          a.titulo.localeCompare(b.titulo, 'es')
+          b.copiasDisponibles - a.copiasDisponibles || compararTitulos(a, b)
       );
     }
 
     if (ordenLibros === 'prestadas') {
       return filtrados.toSorted(
-        (a, b) =>
-          b.copiasPrestadas - a.copiasPrestadas ||
-          a.titulo.localeCompare(b.titulo, 'es')
+        (a, b) => b.copiasPrestadas - a.copiasPrestadas || compararTitulos(a, b)
       );
     }
 
-    return filtrados.toSorted((a, b) => a.titulo.localeCompare(b.titulo, 'es'));
+    return filtrados.toSorted(compararTitulos);
   }, [respuestaCatalogo.libros, busquedaLibros, soloDisponibles, ordenLibros]);
 
   const generosDisponibles =
@@ -190,8 +201,8 @@ export default function CatalogoLibros() {
             Catálogo de Libros por Género
           </h1>
           <p className="text-slate-500 text-xs sm:text-sm m-0 mt-1">
-            Visualiza hasta 10 libros por género con sus copias prestadas,
-            disponibles y usuarios prestatarios actuales.
+            Visualiza hasta {MAX_LIBROS_POR_GENERO} libros por género con sus
+            copias prestadas, disponibles y usuarios prestatarios actuales.
           </p>
         </div>
 
@@ -257,15 +268,18 @@ export default function CatalogoLibros() {
         />
       )}
 
-      {!cargando && error && codigoError !== 404 && respuestaCatalogo.libros.length > 0 && (
-        <div
-          role="note"
-          className="rounded-xl border-l-4 border-amber-500 bg-amber-50 px-4 py-3 text-xs font-medium text-amber-950"
-        >
-          Mostrando el último catálogo consultado en memoria mientras se
-          restablece el servicio.
-        </div>
-      )}
+      {!cargando &&
+        error &&
+        codigoError !== 404 &&
+        respuestaCatalogo.libros.length > 0 && (
+          <div
+            role="note"
+            className="rounded-xl border-l-4 border-amber-500 bg-amber-50 px-4 py-3 text-xs font-medium text-amber-950"
+          >
+            Mostrando el último catálogo consultado en memoria mientras se
+            restablece el servicio.
+          </div>
+        )}
 
       {!cargando && codigoError !== 404 && (
         <GrillaLibros

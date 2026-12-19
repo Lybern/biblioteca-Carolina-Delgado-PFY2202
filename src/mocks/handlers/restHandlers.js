@@ -3,6 +3,7 @@ import {
   REST_LIBROS_ENDPOINT,
   REST_RESUMEN_ENDPOINT,
 } from '../../config/endpoints';
+import { OPCION_TODOS } from '../../constants/biblioteca';
 import {
   consultarLibrosPorGenero,
   obtenerResumenBiblioteca,
@@ -65,7 +66,7 @@ export const restHandlers = [
       return respuestaError;
     }
 
-    const genero = url.searchParams.get('genero') || 'Todos';
+    const genero = url.searchParams.get('genero') || OPCION_TODOS;
     const resultado = consultarLibrosPorGenero(genero);
 
     return HttpResponse.json(resultado, { status: 200 });

@@ -1,6 +1,5 @@
 import { useMemo } from 'react';
 import { useQuery } from '@apollo/client/react';
-import { useSearchParams } from 'react-router';
 import Boton from '../components/atoms/Boton';
 import AlertaError from '../components/molecules/AlertaError';
 import BarraFiltrosUsuarios from '../components/molecules/BarraFiltrosUsuarios';
@@ -8,7 +7,7 @@ import EstadoCarga from '../components/molecules/EstadoCarga';
 import ListaUsuariosPrestamos from '../components/organisms/ListaUsuariosPrestamos';
 import { OPCION_TODOS } from '../constants/biblioteca';
 import { OBTENER_USUARIOS_CON_PRESTAMOS } from '../graphql/operaciones';
-import { useModoDebug } from '../hooks/useModoDebug';
+import { useSimulacionErrorGraphql } from '../hooks/useSimulacionErrorGraphql';
 import {
   selectCantidadFiltrosUsuariosActivos,
   useBibliotecaStore,
@@ -23,10 +22,14 @@ import { coincideAlgunCampo, normalizarTexto } from '../utils/texto';
 // ---------------------------------------------------------------------------
 
 export default function UsuariosPrestamos() {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const simularError = searchParams.get('error') === 'graphql';
-  const { modoDebug, mostrarControlesPrueba, construirRuta } =
-    useModoDebug(simularError);
+  const {
+    simularError,
+    mostrarControlesPrueba,
+    construirRuta,
+    activarSimulacionError,
+    limpiarSimulacionError,
+    crearManejadorReintento,
+  } = useSimulacionErrorGraphql();
 
   const busquedaUsuarios = useBibliotecaStore(
     (state) => state.busquedaUsuarios
@@ -110,23 +113,7 @@ export default function UsuariosPrestamos() {
     };
   }, [data, busquedaUsuarios, filtroEstadoPrestamo]);
 
-  const activarSimulacionError = () => {
-    setSearchParams(
-      modoDebug ? { debug: 'true', error: 'graphql' } : { error: 'graphql' }
-    );
-  };
-
-  const limpiarSimulacionError = () => {
-    setSearchParams(modoDebug ? { debug: 'true' } : {});
-  };
-
-  const manejarReintento = () => {
-    if (simularError) {
-      limpiarSimulacionError();
-    } else {
-      refetch();
-    }
-  };
+  const manejarReintento = crearManejadorReintento(refetch);
 
   return (
     <section className="flex flex-col gap-6">

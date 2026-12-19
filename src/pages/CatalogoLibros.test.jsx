@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { act, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useBibliotecaStore } from '../store/useBibliotecaStore';
 import { renderizar } from '../test/render';
@@ -78,6 +78,33 @@ describe('pages/CatalogoLibros (REST)', () => {
     await user.click(screen.getByTestId('btn-reintentar'));
     await waitFor(() => {
       expect(screen.queryByTestId('alerta-error')).not.toBeInTheDocument();
+    });
+  });
+
+  test('descarta automáticamente un error simulado si otro componente reinicia el género en Zustand', async () => {
+    const user = userEvent.setup();
+
+    renderizar(<CatalogoLibros />, { initialEntries: ['/libros'] });
+    expect(await screen.findAllByTestId('libro-card')).toHaveLength(30);
+
+    await user.click(screen.getByTestId('filtro-genero-Historia'));
+    await waitFor(() => {
+      expect(screen.getAllByTestId('libro-card')).toHaveLength(4);
+    });
+
+    await user.click(screen.getByTestId('btn-simular-500'));
+    expect(await screen.findByTestId('alerta-error')).toHaveTextContent(
+      'Incidencia en el servicio (500)'
+    );
+
+    // Simula el clic en "Restablecer sesión" desde BarraLateral
+    act(() => {
+      useBibliotecaStore.getState().reiniciarPreferencias();
+    });
+
+    await waitFor(() => {
+      expect(screen.queryByTestId('alerta-error')).not.toBeInTheDocument();
+      expect(screen.getAllByTestId('libro-card')).toHaveLength(30);
     });
   });
 });

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQuery } from '@apollo/client/react';
-import { Link, useParams, useSearchParams } from 'react-router';
+import { Link, useParams } from 'react-router';
 import Boton from '../components/atoms/Boton';
 import Insignia from '../components/atoms/Insignia';
 import AlertaError from '../components/molecules/AlertaError';
@@ -8,7 +8,7 @@ import EstadoCarga from '../components/molecules/EstadoCarga';
 import IndicadorCopias from '../components/molecules/IndicadorCopias';
 import { COLORES_PORTADA_GENERO } from '../constants/biblioteca';
 import { OBTENER_DETALLE_LIBRO } from '../graphql/operaciones';
-import { useModoDebug } from '../hooks/useModoDebug';
+import { useSimulacionErrorGraphql } from '../hooks/useSimulacionErrorGraphql';
 import { useBibliotecaStore } from '../store/useBibliotecaStore';
 import { formatearFecha } from '../utils/fechas';
 
@@ -205,10 +205,14 @@ function ContenidoDetalleLibro({ libro, construirRuta }) {
 
 export default function DetalleLibro() {
   const { id } = useParams();
-  const [searchParams, setSearchParams] = useSearchParams();
-  const simularError = searchParams.get('error') === 'graphql';
-  const { modoDebug, mostrarControlesPrueba, construirRuta } =
-    useModoDebug(simularError);
+  const {
+    simularError,
+    mostrarControlesPrueba,
+    construirRuta,
+    activarSimulacionError,
+    limpiarSimulacionError,
+    crearManejadorReintento,
+  } = useSimulacionErrorGraphql();
 
   const { data, loading, error, refetch } = useQuery(OBTENER_DETALLE_LIBRO, {
     variables: { id, simularError },
@@ -216,24 +220,7 @@ export default function DetalleLibro() {
   });
 
   const libro = data?.libro;
-
-  const activarSimulacionError = () => {
-    setSearchParams(
-      modoDebug ? { debug: 'true', error: 'graphql' } : { error: 'graphql' }
-    );
-  };
-
-  const limpiarSimulacionError = () => {
-    setSearchParams(modoDebug ? { debug: 'true' } : {});
-  };
-
-  const manejarReintento = () => {
-    if (simularError) {
-      limpiarSimulacionError();
-    } else {
-      refetch();
-    }
-  };
+  const manejarReintento = crearManejadorReintento(refetch);
 
   return (
     <section className="flex flex-col gap-6">

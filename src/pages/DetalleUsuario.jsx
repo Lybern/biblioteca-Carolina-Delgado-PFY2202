@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQuery } from '@apollo/client/react';
-import { Link, useParams, useSearchParams } from 'react-router';
+import { Link, useParams } from 'react-router';
 import Boton from '../components/atoms/Boton';
 import Insignia from '../components/atoms/Insignia';
 import AlertaError from '../components/molecules/AlertaError';
@@ -8,7 +8,7 @@ import EstadoCarga from '../components/molecules/EstadoCarga';
 import ItemPrestamoLibro from '../components/molecules/ItemPrestamoLibro';
 import { OPCION_TODOS } from '../constants/biblioteca';
 import { OBTENER_DETALLE_USUARIO } from '../graphql/operaciones';
-import { useModoDebug } from '../hooks/useModoDebug';
+import { useSimulacionErrorGraphql } from '../hooks/useSimulacionErrorGraphql';
 import { formatearFecha } from '../utils/fechas';
 
 // ---------------------------------------------------------------------------
@@ -130,10 +130,14 @@ function ContenidoDetalleUsuario({ usuario, construirRuta }) {
 
 export default function DetalleUsuario() {
   const { id } = useParams();
-  const [searchParams, setSearchParams] = useSearchParams();
-  const simularError = searchParams.get('error') === 'graphql';
-  const { modoDebug, mostrarControlesPrueba, construirRuta } =
-    useModoDebug(simularError);
+  const {
+    simularError,
+    mostrarControlesPrueba,
+    construirRuta,
+    activarSimulacionError,
+    limpiarSimulacionError,
+    crearManejadorReintento,
+  } = useSimulacionErrorGraphql();
 
   const { data, loading, error, refetch } = useQuery(OBTENER_DETALLE_USUARIO, {
     variables: { id, simularError },
@@ -141,24 +145,7 @@ export default function DetalleUsuario() {
   });
 
   const usuario = data?.usuario;
-
-  const activarSimulacionError = () => {
-    setSearchParams(
-      modoDebug ? { debug: 'true', error: 'graphql' } : { error: 'graphql' }
-    );
-  };
-
-  const limpiarSimulacionError = () => {
-    setSearchParams(modoDebug ? { debug: 'true' } : {});
-  };
-
-  const manejarReintento = () => {
-    if (simularError) {
-      limpiarSimulacionError();
-    } else {
-      refetch();
-    }
-  };
+  const manejarReintento = crearManejadorReintento(refetch);
 
   return (
     <section className="flex flex-col gap-6">
@@ -180,6 +167,17 @@ export default function DetalleUsuario() {
           >
             Volver a usuarios
           </Link>
+
+          {!simularError && (
+            <Boton
+              variant="secondary"
+              onClick={() => refetch()}
+              disabled={loading}
+              data-testid="btn-actualizar-detalle-usuario"
+            >
+              Actualizar ficha
+            </Boton>
+          )}
 
           {mostrarControlesPrueba &&
             (simularError ? (

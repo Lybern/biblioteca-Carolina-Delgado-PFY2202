@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------------------
 // Formateo de fechas calendario ISO (YYYY-MM-DD) sin desfase de zona horaria.
-// Parsea año, mes y día en UTC para evitar desplazamientos de un día en husos
-// horarios negativos como America/Santiago (UTC-3 / UTC-4).
+// Parsea año, mes y día en UTC y valida que la fecha exista realmente en el
+// calendario (evita desbordamientos silenciosos como "2026-02-31").
 // ---------------------------------------------------------------------------
 
 const formateadorFecha = new Intl.DateTimeFormat('es-CL', {
@@ -24,12 +24,17 @@ export function formatearFecha(fechaIso) {
     return fechaIso;
   }
 
-  const [, anio, mes, dia] = coincidencia;
-  const fechaUtc = new Date(
-    Date.UTC(Number(anio), Number(mes) - 1, Number(dia))
-  );
+  const anio = Number(coincidencia[1]);
+  const mes = Number(coincidencia[2]);
+  const dia = Number(coincidencia[3]);
+  const fechaUtc = new Date(Date.UTC(anio, mes - 1, dia));
 
-  if (Number.isNaN(fechaUtc.getTime())) {
+  const esFechaCalendarioValida =
+    fechaUtc.getUTCFullYear() === anio &&
+    fechaUtc.getUTCMonth() === mes - 1 &&
+    fechaUtc.getUTCDate() === dia;
+
+  if (!esFechaCalendarioValida) {
     return fechaIso;
   }
 

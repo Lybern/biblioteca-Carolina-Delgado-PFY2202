@@ -53,6 +53,11 @@ describe('pages/DetalleUsuario (GraphQL)', () => {
       await screen.findByTestId('detalle-usuario-sin-prestamos')
     ).toBeInTheDocument();
 
+    await user.click(screen.getByTestId('btn-actualizar-detalle-usuario'));
+    expect(
+      await screen.findByTestId('detalle-usuario-nombre')
+    ).toHaveTextContent('Javiera Espinoza Soto');
+
     await user.click(screen.getByTestId('btn-simular-error-gql-usuario'));
     expect(await screen.findByTestId('alerta-error')).toHaveTextContent(
       /No fue posible consultar los préstamos del usuario/i

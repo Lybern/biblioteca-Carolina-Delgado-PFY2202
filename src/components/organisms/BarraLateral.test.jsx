@@ -5,7 +5,7 @@ import { renderizar } from '../../test/render';
 import BarraLateral from './BarraLateral';
 
 describe('organisms/BarraLateral', () => {
-  test('despliega consulta rápida desde Zustand y permite vaciar o restablecer sesión', async () => {
+  test('permite quitar un libro individual, vaciar la consulta rápida y restablecer sesión', async () => {
     const user = userEvent.setup();
     useBibliotecaStore.getState().setGeneroSeleccionado('Historia');
     useBibliotecaStore.getState().alternarConsultaRapida({
@@ -14,12 +14,23 @@ describe('organisms/BarraLateral', () => {
       autor: 'Yuval Noah Harari',
       genero: 'Historia',
     });
+    useBibliotecaStore.getState().alternarConsultaRapida({
+      id: 'dune',
+      titulo: 'Dune',
+      autor: 'Frank Herbert',
+      genero: 'Ciencia Ficción',
+    });
 
     renderizar(<BarraLateral />, { initialEntries: ['/libros'] });
 
     expect(screen.getByTestId('nav-inicio')).toBeInTheDocument();
     expect(screen.getByTestId('nav-libros')).toBeInTheDocument();
     expect(screen.getByTestId('nav-usuarios')).toBeInTheDocument();
+    expect(screen.getAllByTestId('item-consulta-rapida')).toHaveLength(2);
+
+    // Quita un libro individual mediante el botón ×
+    await user.click(screen.getByTestId('btn-quitar-consulta-dune'));
+    expect(screen.getAllByTestId('item-consulta-rapida')).toHaveLength(1);
     expect(screen.getByTestId('item-consulta-rapida')).toHaveTextContent(
       'Sapiens: De animales a dioses'
     );

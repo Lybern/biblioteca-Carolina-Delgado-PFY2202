@@ -1,6 +1,6 @@
 // ---------------------------------------------------------------------------
 // Suite End-to-End (Cypress 16) para Biblioteca "Lecturas para Todos".
-// Ocho flujos independientes y atómicos que cubren los flujos principales:
+// Nueve flujos independientes y atómicos que cubren los flujos principales:
 // entrada directa sin login, MSW activo, REST con tope de 10 libros por género,
 // GraphQL de usuarios/préstamos y fichas detalladas, persistencia Zustand en
 // localStorage, contingencias REST/GraphQL, vista móvil y rutas 404.
@@ -185,12 +185,13 @@ describe('Biblioteca Lecturas para Todos — Pruebas E2E', () => {
       'Sapiens'
     );
 
-    // Restablece sesión limpiando filtros y consulta rápida
-    cy.get('[data-testid="btn-reiniciar-preferencias"]').click();
+    // Quita el libro individualmente desde la barra lateral y luego restablece filtros
+    cy.get('[data-testid="btn-quitar-consulta-sapiens"]').click();
     cy.get('[data-testid="badge-consulta-rapida"]').should(
       'contain',
       'Consulta rápida: 0'
     );
+    cy.get('[data-testid="btn-reiniciar-preferencias"]').click();
     cy.get('[data-testid="libro-card"]').should('have.length', 30);
   });
 
@@ -244,10 +245,10 @@ describe('Biblioteca Lecturas para Todos — Pruebas E2E', () => {
     );
   });
 
-  it('8. responde en viewport móvil y muestra avisos claros para IDs inexistentes y rutas 404', () => {
+  it('8. responde en viewport móvil y muestra página 404 con retorno al inicio', () => {
     cy.viewport(390, 844);
 
-    // Ruta SPA inexistente y retorno al inicio
+    // Ruta SPA inexistente y retorno al inicio sin recarga completa
     cy.visit('/direccion-invalida');
     cy.get('[data-testid="pagina-404"]')
       .should('be.visible')
@@ -256,8 +257,9 @@ describe('Biblioteca Lecturas para Todos — Pruebas E2E', () => {
     cy.get('[data-testid="link-volver-inicio"]').click();
     cy.location('pathname').should('eq', '/');
     cy.contains('h1', 'Lecturas para Todos').should('be.visible');
+  });
 
-    // Libro inexistente (404 lógico GraphQL)
+  it('9. muestra aviso claro ante un identificador de libro inexistente en GraphQL', () => {
     cy.visit('/libros/libro-no-registrado');
     cy.get('[data-testid="libro-no-encontrado"]')
       .should('be.visible')

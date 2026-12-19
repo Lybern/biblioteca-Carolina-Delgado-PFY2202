@@ -1,4 +1,5 @@
 import {
+  MAX_LIBROS_POR_GENERO,
   OPCIONES_ORDEN_LIBROS,
   OPCION_TODOS,
 } from '../../constants/biblioteca';
@@ -72,7 +73,8 @@ export default function BarraFiltrosLibros({
 
       <div>
         <p className="text-xs font-bold uppercase tracking-wider text-slate-500 m-0 mb-2">
-          Filtrar por género literario (máximo 10 libros por género)
+          Filtrar por género literario (máximo {MAX_LIBROS_POR_GENERO} libros
+          por género)
         </p>
         <div
           className="flex flex-wrap gap-2"

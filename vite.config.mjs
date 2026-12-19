@@ -6,18 +6,20 @@ import { createInstrumenter } from 'istanbul-lib-instrument';
 
 // ---------------------------------------------------------------------------
 // Plugin ligero de instrumentación Istanbul exclusivo para Cypress E2E.
-// Solo se activa cuando CYPRESS_COVERAGE=true (npm run cy:coverage) para medir
-// cobertura real de sentencias, líneas y funciones sin impactar build ni dev.
+// Se ejecuta en fase `pre` directamente sobre el código fuente JSX/JS cuando
+// CYPRESS_COVERAGE=true (npm run cy:coverage), preservando las líneas exactas
+// sin ruido de HMR/Fast Refresh y sin impactar `dev` ni `build`.
 // ---------------------------------------------------------------------------
 function pluginCoberturaIstanbul() {
   const instrumenter = createInstrumenter({
     esModules: true,
     produceSourceMap: true,
+    parserPlugins: ['jsx'],
   });
 
   return {
     name: 'cobertura-istanbul-cypress',
-    enforce: 'post',
+    enforce: 'pre',
     transform(code, id) {
       const rutaLimpia = id.split('?')[0].replace(/\\/g, '/');
       const esCodigoFuente = /\/src\/.*\.(js|jsx)$/.test(rutaLimpia);
@@ -30,12 +32,7 @@ function pluginCoberturaIstanbul() {
         return null;
       }
 
-      const sourceMap = this.getCombinedSourcemap();
-      const instrumentado = instrumenter.instrumentSync(
-        code,
-        rutaLimpia,
-        sourceMap
-      );
+      const instrumentado = instrumenter.instrumentSync(code, rutaLimpia);
 
       return {
         code: instrumentado,
@@ -48,7 +45,10 @@ function pluginCoberturaIstanbul() {
 const habilitarCoberturaE2E = process.env.CYPRESS_COVERAGE === 'true';
 
 export default defineConfig({
-  plugins: [react(), ...(habilitarCoberturaE2E ? [pluginCoberturaIstanbul()] : [])],
+  plugins: [
+    ...(habilitarCoberturaE2E ? [pluginCoberturaIstanbul()] : []),
+    react(),
+  ],
   base: '/',
   css: {
     postcss: {

@@ -1,3 +1,4 @@
+import { OPCION_TODOS } from '../../constants/biblioteca';
 import Boton from '../atoms/Boton';
 import TarjetaLibro from '../molecules/TarjetaLibro';
 
@@ -25,7 +26,7 @@ export default function GrillaLibros({
           data-testid="aviso-limite-genero"
           className="rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-3 text-xs sm:text-sm font-medium text-indigo-950"
         >
-          {generoAplicado === 'Todos' ? (
+          {generoAplicado === OPCION_TODOS ? (
             <>
               Regla del catálogo activa: se muestra un{' '}
               <strong>máximo de {limitePorGenero} libros por cada género</strong>{' '}

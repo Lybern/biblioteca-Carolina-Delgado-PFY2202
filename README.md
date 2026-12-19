@@ -29,8 +29,8 @@ La aplicación ofrece consulta directa y estructurada para la biblioteca **"Lect
 | **Backend Simulado** | Mock Service Worker (MSW) | `^2.15.0` | Interceptores REST y GraphQL en navegador (`setupWorker`) y Node (`setupServer`) |
 | **Framework CSS** | Tailwind CSS | `^3.4.19` | Estilos utilitarios puros y diseño responsivo en 3 cortes |
 | **Calidad de Código** | ESLint (Flat Config) | `^10.16.0` | Reglas de Hooks, inmutabilidad y consistencia |
-| **Pruebas Unitarias** | Jest + React Testing Library | `^29.7.0` / `^16.3.3` | Pruebas granulares por componente/módulo con cobertura > 97 % |
-| **Pruebas E2E** | Cypress + Istanbul/NYC | `^16.5.0` / `^17.1.0` | 8 flujos E2E independientes con cobertura real > 86 % |
+| **Pruebas Unitarias** | Jest + React Testing Library | `^29.7.0` / `^16.3.3` | Pruebas granulares por componente/módulo con cobertura > 98 % |
+| **Pruebas E2E** | Cypress + Istanbul/NYC | `^16.5.0` / `^17.1.0` | 9 flujos E2E independientes con cobertura real > 89 % |
 
 ---
 
@@ -41,7 +41,7 @@ biblioteca-Carolina-Delgado-PFY2202/
 ├── .github/workflows/ci.yml                 # Pipeline CI (Lint, Jest, Build, Cypress + NYC)
 ├── .vscode/settings.json                    # Auto-corrección ESLint al guardar
 ├── cypress/
-│   ├── e2e/biblioteca.cy.js                 # Suite de 8 pruebas E2E independientes
+│   ├── e2e/biblioteca.cy.js                 # Suite de 9 pruebas E2E independientes
 │   └── support/e2e.js                       # Recolector nativo de cobertura Istanbul
 ├── public/
 │   ├── favicon.svg                          # Logotipo SVG propio de la biblioteca
@@ -59,7 +59,7 @@ biblioteca-Carolina-Delgado-PFY2202/
 │   ├── config/endpoints.js                  # Endpoints únicos REST y GraphQL según BASE_URL
 │   ├── constants/biblioteca.js              # Fuente única de géneros, estados, límite 10 y estilos
 │   ├── graphql/                             # Apollo Client v4, queries y pruebas GraphQL
-│   ├── hooks/useModoDebug.js                # Hook centralizado para DEV y ?debug=true (+ test)
+│   ├── hooks/                               # useModoDebug.js y useSimulacionErrorGraphql.js (+ tests)
 │   ├── mocks/                               # Backend mock modular con MSW v2
 │   │   ├── data/                            # librosSemilla (32), usuariosSemilla (7), prestamosSemilla (13)
 │   │   ├── handlers/                        # restHandlers.js, graphqlHandlers.js, index.js
@@ -126,27 +126,27 @@ El store `src/store/useBibliotecaStore.js` utiliza el middleware `persist` de Zu
 
 ### 1. Pruebas Unitarias e Integración (`npm run test:coverage`)
 * **Herramientas:** Jest + React Testing Library + `jest-fixed-jsdom` + MSW `setupServer({ onUnhandledRequest: 'error' })`.
-* **Organización:** 1 archivo de prueba dedicado por componente, hook, store, utilidad, servicio y página (**34 suites, 68 pruebas aprobadas**).
+* **Organización:** 1 archivo de prueba dedicado por componente, hook, store, utilidad, servicio y página (**35 suites, 71 pruebas aprobadas**).
 * **Umbral global configurado:** 90 % en sentencias, funciones y líneas (`80 %` en ramas) en `jest.config.cjs`.
 
 | Métrica Unitaria | Cobertura Alcanzada | Umbral Configurado |
 | :--- | ---: | ---: |
-| Sentencias (`Stmts`) | **97,91 %** | >= 90 % |
-| Funciones (`Funcs`) | **98,11 %** | >= 90 % |
-| Líneas (`Lines`) | **97,80 %** | >= 90 % |
-| Ramas (`Branch`) | **89,65 %** | >= 80 % |
+| Sentencias (`Stmts`) | **98,04 %** | >= 90 % |
+| Funciones (`Funcs`) | **97,46 %** | >= 90 % |
+| Líneas (`Lines`) | **98,44 %** | >= 90 % |
+| Ramas (`Branch`) | **91,60 %** | >= 80 % |
 
 ### 2. Pruebas End-to-End (`npm run cy:coverage`)
-* **Herramientas:** Cypress 16 + `start-server-and-test` + instrumentación condicional Istanbul (`istanbul-lib-instrument` + `nyc`).
-* **Suite (`cypress/e2e/biblioteca.cy.js`):** **8 pruebas E2E independientes** que verifican portada sin login y MSW activo, límite de 10 libros en `Ficción`, copias y prestatarios, usuarios y préstamos GraphQL, navegación cruzada a fichas detalladas, persistencia Zustand en `localStorage` tras `cy.reload()`, errores REST (`404`/`500`) y GraphQL, vista móvil (`390 × 844`) y rutas `404`.
+* **Herramientas:** Cypress 16 + `start-server-and-test` + instrumentación condicional Istanbul en fase `pre` (`istanbul-lib-instrument` + `nyc`).
+* **Suite (`cypress/e2e/biblioteca.cy.js`):** **9 pruebas E2E independientes** que verifican portada sin login y MSW activo, límite de 10 libros en `Ficción`, copias y prestatarios, usuarios y préstamos GraphQL, navegación cruzada a fichas detalladas, persistencia Zustand en `localStorage` tras `cy.reload()` (incluyendo quitar ítems individuales y restablecer sesión), errores REST (`404`/`500`) y GraphQL, vista móvil (`390 × 844`), rutas `404` e IDs inexistentes.
 * **Umbral global configurado:** 50 % mínimo verificado automáticamente por `.nycrc.json`.
 
 | Métrica E2E (Cypress + NYC) | Cobertura Alcanzada | Umbral Configurado |
 | :--- | ---: | ---: |
-| Sentencias (`Stmts`) | **86,76 %** | >= 50 % |
-| Funciones (`Funcs`) | **86,79 %** | >= 50 % |
-| Líneas (`Lines`) | **87,08 %** | >= 50 % |
-| Ramas (`Branch`) | **71,65 %** | >= 50 % |
+| Sentencias (`Stmts`) | **89,73 %** | >= 50 % |
+| Funciones (`Funcs`) | **89,24 %** | >= 50 % |
+| Líneas (`Lines`) | **90,67 %** | >= 50 % |
+| Ramas (`Branch`) | **76,37 %** | >= 50 % |
 
 ---
 

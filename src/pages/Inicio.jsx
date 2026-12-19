@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import Insignia from '../components/atoms/Insignia';
 import AlertaError from '../components/molecules/AlertaError';
 import EstadoCarga from '../components/molecules/EstadoCarga';
 import TarjetaEstadistica from '../components/molecules/TarjetaEstadistica';
+import { MAX_LIBROS_POR_GENERO } from '../constants/biblioteca';
 import { useModoDebug } from '../hooks/useModoDebug';
 import { obtenerResumenBiblioteca } from '../services/bibliotecaService';
 import { useBibliotecaStore } from '../store/useBibliotecaStore';
@@ -22,37 +23,36 @@ export default function Inicio() {
     (state) => state.setGeneroSeleccionado
   );
 
-  const [resumen, setResumen] = useState(null);
-  const [cargando, setCargando] = useState(true);
-  const [error, setError] = useState('');
-  const [codigoError, setCodigoError] = useState(null);
   const [intento, setIntento] = useState(0);
-
-  const abortControllerRef = useRef(null);
+  const [estadoSolicitud, setEstadoSolicitud] = useState({
+    intentoResuelto: -1,
+    resumen: null,
+    error: '',
+    codigoError: null,
+  });
 
   useEffect(() => {
-    if (abortControllerRef.current) {
-      abortControllerRef.current.abort();
-    }
-
     const controlador = new AbortController();
-    abortControllerRef.current = controlador;
 
     obtenerResumenBiblioteca({ signal: controlador.signal })
       .then((datos) => {
-        setResumen(datos);
+        setEstadoSolicitud({
+          intentoResuelto: intento,
+          resumen: datos,
+          error: '',
+          codigoError: null,
+        });
       })
       .catch((err) => {
         if (err?.name === 'AbortError') {
           return;
         }
-        setError(err.message);
-        setCodigoError(err.status || 500);
-      })
-      .finally(() => {
-        if (!controlador.signal.aborted) {
-          setCargando(false);
-        }
+        setEstadoSolicitud((prev) => ({
+          ...prev,
+          intentoResuelto: intento,
+          error: err.message,
+          codigoError: err.status || 500,
+        }));
       });
 
     return () => {
@@ -60,10 +60,10 @@ export default function Inicio() {
     };
   }, [intento]);
 
+  const cargando = estadoSolicitud.intentoResuelto !== intento;
+  const { resumen, error, codigoError } = estadoSolicitud;
+
   const reintentarResumen = () => {
-    setCargando(true);
-    setError('');
-    setCodigoError(null);
     setIntento((prev) => prev + 1);
   };
 
@@ -85,9 +85,9 @@ export default function Inicio() {
 
         <p className="mt-3 max-w-2xl text-sm sm:text-base text-indigo-100 leading-relaxed m-0">
           Consulta en tiempo real la colección filtrada por género literario
-          (hasta 10 títulos por género), verifica la disponibilidad exacta de
-          copias y revisa los préstamos vigentes por cada usuario sin necesidad
-          de iniciar sesión.
+          (hasta {MAX_LIBROS_POR_GENERO} títulos por género), verifica la
+          disponibilidad exacta de copias y revisa los préstamos vigentes por
+          cada usuario sin necesidad de iniciar sesión.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3">
@@ -113,7 +113,7 @@ export default function Inicio() {
         <EstadoCarga mensaje="Cargando indicadores generales de la biblioteca..." />
       )}
 
-      {error && (
+      {!cargando && error && (
         <AlertaError
           mensaje={error}
           codigo={codigoError}

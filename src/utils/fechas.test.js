@@ -14,7 +14,8 @@ describe('utils/fechas', () => {
     expect(formatearFecha(undefined)).toBe('Sin fecha');
   });
 
-  test('devuelve la cadena original cuando no cumple formato ISO YYYY-MM-DD', () => {
+  test('devuelve la cadena original cuando no cumple formato ISO o representa una fecha imposible', () => {
     expect(formatearFecha('15/12/2026')).toBe('15/12/2026');
+    expect(formatearFecha('2026-02-31')).toBe('2026-02-31');
   });
 });
