@@ -29,7 +29,8 @@ export default function BarraFiltrosUsuarios({
   totalPrestamosVisibles,
 }) {
   return (
-    <search
+    <section
+      role="search"
       aria-label="Filtrar usuarios y préstamos"
       className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col gap-4"
     >
@@ -77,6 +78,6 @@ export default function BarraFiltrosUsuarios({
           </Boton>
         )}
       </div>
-    </search>
+    </section>
   );
 }
