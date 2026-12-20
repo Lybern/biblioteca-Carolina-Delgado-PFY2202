@@ -40,6 +40,13 @@ describe('mocks/utils/consultasBiblioteca', () => {
     );
   });
 
+  test('aplica búsqueda por texto antes del tope de 10 libros por género', () => {
+    const resultado = consultarLibrosPorGenero('Ficción', 'La tregua');
+    expect(resultado.libros).toHaveLength(1);
+    expect(resultado.libros[0].titulo).toBe('La tregua');
+    expect(resultado.limiteAplicado).toBe(false);
+  });
+
   test('retorna null para identificadores inexistentes de libros o usuarios', () => {
     expect(obtenerDetalleLibroPorId('no-existe')).toBeNull();
     expect(obtenerDetalleUsuarioPorId('no-existe')).toBeNull();

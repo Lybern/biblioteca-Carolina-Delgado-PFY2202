@@ -3,6 +3,7 @@ import { useQuery } from '@apollo/client/react';
 import Boton from '../components/atoms/Boton';
 import AlertaError from '../components/molecules/AlertaError';
 import BarraFiltrosUsuarios from '../components/molecules/BarraFiltrosUsuarios';
+import ControlesErrorGraphql from '../components/molecules/ControlesErrorGraphql';
 import EstadoCarga from '../components/molecules/EstadoCarga';
 import ListaUsuariosPrestamos from '../components/organisms/ListaUsuariosPrestamos';
 import { OPCION_TODOS } from '../constants/biblioteca';
@@ -143,24 +144,14 @@ export default function UsuariosPrestamos() {
             </Boton>
           )}
 
-          {mostrarControlesPrueba &&
-            (simularError ? (
-              <Boton
-                variant="simulationActive"
-                onClick={limpiarSimulacionError}
-                data-testid="btn-restaurar-gql-usuarios"
-              >
-                Restaurar consulta
-              </Boton>
-            ) : (
-              <Boton
-                variant="simulation"
-                onClick={activarSimulacionError}
-                data-testid="btn-simular-error-gql-usuarios"
-              >
-                Simular error GraphQL
-              </Boton>
-            ))}
+          <ControlesErrorGraphql
+            mostrar={mostrarControlesPrueba}
+            simularError={simularError}
+            onSimular={activarSimulacionError}
+            onRestaurar={limpiarSimulacionError}
+            testIdSimular="btn-simular-error-gql-usuarios"
+            testIdRestaurar="btn-restaurar-gql-usuarios"
+          />
         </div>
       </div>
 

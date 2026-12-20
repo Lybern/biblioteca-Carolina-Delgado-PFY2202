@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import Boton from '../components/atoms/Boton';
 import AlertaError from '../components/molecules/AlertaError';
 import BarraFiltrosLibros from '../components/molecules/BarraFiltrosLibros';
@@ -9,6 +9,7 @@ import {
   MAX_LIBROS_POR_GENERO,
   OPCION_TODOS,
 } from '../constants/biblioteca';
+import { useConsultaRest } from '../hooks/useConsultaRest';
 import { useModoDebug } from '../hooks/useModoDebug';
 import { obtenerLibros } from '../services/bibliotecaService';
 import {
@@ -16,6 +17,16 @@ import {
   useBibliotecaStore,
 } from '../store/useBibliotecaStore';
 import { coincideAlgunCampo, normalizarTexto } from '../utils/texto';
+
+const DATOS_INICIALES_CATALOGO = Object.freeze({
+  libros: [],
+  totalEnGenero: 0,
+  limitePorGenero: MAX_LIBROS_POR_GENERO,
+  limiteAplicado: false,
+  generoAplicado: '',
+  busquedaAplicada: '',
+  generosDisponibles: [...GENEROS_LITERARIOS],
+});
 
 // ---------------------------------------------------------------------------
 // Página: Catálogo de Libros y Disponibilidad por Género (REST).
@@ -61,71 +72,50 @@ export default function CatalogoLibros() {
   // cualquier componente (ej. Restablecer sesión en BarraLateral), el error se
   // descarta automáticamente y se realiza una consulta limpia.
   const [simulacionError, setSimulacionError] = useState(null);
-  const [intento, setIntento] = useState(0);
 
   const tipoErrorActivo =
     simulacionError && simulacionError.genero === generoSeleccionado
       ? simulacionError.tipoError
       : '';
-  const claveSolicitud = `${generoSeleccionado}|${tipoErrorActivo}|${intento}`;
 
-  const [estadoSolicitud, setEstadoSolicitud] = useState({
-    claveResuelta: '',
-    datos: {
-      libros: [],
-      totalEnGenero: 0,
-      limitePorGenero: MAX_LIBROS_POR_GENERO,
-      limiteAplicado: false,
-      generoAplicado: generoSeleccionado,
-      generosDisponibles: [...GENEROS_LITERARIOS],
-    },
-    error: '',
-    codigoError: null,
+  const busquedaNormalizada = busquedaLibros.trim();
+
+  const consultarCatalogo = useCallback(
+    (signal) =>
+      obtenerLibros({
+        genero: generoSeleccionado,
+        busqueda: busquedaNormalizada,
+        tipoError: tipoErrorActivo,
+        signal,
+      }),
+    [generoSeleccionado, busquedaNormalizada, tipoErrorActivo]
+  );
+
+  const {
+    datos: respuestaCatalogo,
+    cargando,
+    error,
+    codigoError,
+    recargar,
+  } = useConsultaRest(consultarCatalogo, {
+    clave: `${generoSeleccionado}|${busquedaNormalizada}|${tipoErrorActivo}`,
+    datosIniciales: DATOS_INICIALES_CATALOGO,
   });
 
-  useEffect(() => {
-    const controlador = new AbortController();
-
-    obtenerLibros({
-      genero: generoSeleccionado,
-      tipoError: tipoErrorActivo,
-      signal: controlador.signal,
-    })
-      .then((datos) => {
-        setEstadoSolicitud({
-          claveResuelta: claveSolicitud,
-          datos,
-          error: '',
-          codigoError: null,
-        });
-      })
-      .catch((err) => {
-        if (err?.name === 'AbortError') {
-          return;
-        }
-        setEstadoSolicitud((prev) => ({
-          ...prev,
-          claveResuelta: claveSolicitud,
-          error: err.message,
-          codigoError: err.status || 500,
-        }));
-      });
-
-    return () => {
-      controlador.abort();
-    };
-  }, [generoSeleccionado, tipoErrorActivo, claveSolicitud]);
-
-  const cargando = estadoSolicitud.claveResuelta !== claveSolicitud;
-  const respuestaCatalogo = estadoSolicitud.datos;
-  const error = cargando ? '' : estadoSolicitud.error;
-  const codigoError = cargando ? null : estadoSolicitud.codigoError;
+  const datosCoincidenGenero =
+    respuestaCatalogo.generoAplicado === generoSeleccionado;
+  const soloActualizandoBusqueda =
+    cargando &&
+    datosCoincidenGenero &&
+    !tipoErrorActivo &&
+    (respuestaCatalogo.busquedaAplicada || '') !== busquedaNormalizada;
+  const mostrarEstadoCarga = cargando && !soloActualizandoBusqueda;
 
   const solicitarCatalogo = (tipoError = '') => {
     setSimulacionError(
       tipoError ? { genero: generoSeleccionado, tipoError } : null
     );
-    setIntento((prev) => prev + 1);
+    recargar();
   };
 
   const manejarSeleccionGenero = (nuevoGenero) => {
@@ -134,7 +124,7 @@ export default function CatalogoLibros() {
     }
     setSimulacionError(null);
     if (nuevoGenero === generoSeleccionado) {
-      setIntento((prev) => prev + 1);
+      recargar();
       return;
     }
     setGeneroSeleccionado(nuevoGenero);
@@ -143,7 +133,7 @@ export default function CatalogoLibros() {
   const manejarLimpiarFiltros = () => {
     setSimulacionError(null);
     if (generoSeleccionado === OPCION_TODOS && error) {
-      setIntento((prev) => prev + 1);
+      recargar();
     }
     limpiarFiltrosLibros();
   };
@@ -254,7 +244,7 @@ export default function CatalogoLibros() {
         totalResultados={librosVisibles.length}
       />
 
-      {cargando && (
+      {mostrarEstadoCarga && (
         <EstadoCarga mensaje="Consultando catálogo de libros y disponibilidad..." />
       )}
 
@@ -268,32 +258,36 @@ export default function CatalogoLibros() {
         />
       )}
 
-      {!cargando &&
+      {!mostrarEstadoCarga &&
         error &&
         codigoError !== 404 &&
+        datosCoincidenGenero &&
         respuestaCatalogo.libros.length > 0 && (
           <div
             role="note"
             className="rounded-xl border-l-4 border-amber-500 bg-amber-50 px-4 py-3 text-xs font-medium text-amber-950"
           >
-            Mostrando el último catálogo consultado en memoria mientras se
+            Mostrando el último catálogo consultado en memoria para{' '}
+            <strong>{respuestaCatalogo.generoAplicado}</strong> mientras se
             restablece el servicio.
           </div>
         )}
 
-      {!cargando && codigoError !== 404 && (
-        <GrillaLibros
-          libros={librosVisibles}
-          limiteAplicado={respuestaCatalogo.limiteAplicado}
-          limitePorGenero={respuestaCatalogo.limitePorGenero}
-          totalEnGenero={respuestaCatalogo.totalEnGenero}
-          generoAplicado={respuestaCatalogo.generoAplicado}
-          idsConsultaRapida={idsConsultaRapida}
-          onAlternarConsultaRapida={alternarConsultaRapida}
-          onLimpiarFiltros={manejarLimpiarFiltros}
-          construirRuta={construirRuta}
-        />
-      )}
+      {!mostrarEstadoCarga &&
+        codigoError !== 404 &&
+        (!error || datosCoincidenGenero) && (
+          <GrillaLibros
+            libros={librosVisibles}
+            limiteAplicado={respuestaCatalogo.limiteAplicado}
+            limitePorGenero={respuestaCatalogo.limitePorGenero}
+            totalEnGenero={respuestaCatalogo.totalEnGenero}
+            generoAplicado={respuestaCatalogo.generoAplicado}
+            idsConsultaRapida={idsConsultaRapida}
+            onAlternarConsultaRapida={alternarConsultaRapida}
+            onLimpiarFiltros={manejarLimpiarFiltros}
+            construirRuta={construirRuta}
+          />
+        )}
     </section>
   );
 }

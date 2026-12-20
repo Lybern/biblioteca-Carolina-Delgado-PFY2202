@@ -26,6 +26,16 @@ describe('services/bibliotecaService (REST)', () => {
     expect(respuesta.limiteAplicado).toBe(true);
   });
 
+  test('envía parámetro busqueda vía REST para localizar títulos más allá del tope de 10', async () => {
+    const respuesta = await obtenerLibros({
+      genero: 'Ficción',
+      busqueda: 'La tregua',
+    });
+
+    expect(respuesta.libros).toHaveLength(1);
+    expect(respuesta.libros[0].titulo).toBe('La tregua');
+  });
+
   test('propaga el mensaje JSON y el código HTTP en errores 404 y 500', async () => {
     await expect(obtenerLibros({ tipoError: '404' })).rejects.toMatchObject({
       status: 404,

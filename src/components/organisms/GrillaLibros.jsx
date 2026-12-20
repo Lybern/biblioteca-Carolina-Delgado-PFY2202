@@ -1,5 +1,5 @@
 import { OPCION_TODOS } from '../../constants/biblioteca';
-import Boton from '../atoms/Boton';
+import EstadoVacio from '../molecules/EstadoVacio';
 import TarjetaLibro from '../molecules/TarjetaLibro';
 
 // ---------------------------------------------------------------------------
@@ -58,21 +58,13 @@ export default function GrillaLibros({
           ))}
         </div>
       ) : (
-        <div
-          data-testid="sin-resultados-libros"
-          className="rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm"
-        >
-          <p className="text-sm font-semibold text-slate-600 m-0 mb-3">
-            No se encontraron libros que coincidan con los filtros aplicados.
-          </p>
-          <Boton
-            variant="secondary"
-            onClick={onLimpiarFiltros}
-            data-testid="btn-limpiar-vacio-libros"
-          >
-            Limpiar filtros
-          </Boton>
-        </div>
+        <EstadoVacio
+          testId="sin-resultados-libros"
+          mensaje="No se encontraron libros que coincidan con los filtros aplicados."
+          textoAccion="Limpiar filtros"
+          onAccion={onLimpiarFiltros}
+          testIdAccion="btn-limpiar-vacio-libros"
+        />
       )}
     </div>
   );

@@ -7,7 +7,8 @@ import CampoTexto from '../atoms/CampoTexto';
 import Selector from '../atoms/Selector';
 
 // ---------------------------------------------------------------------------
-// Molécula: Barra de filtros para la vista de usuarios y libros prestados.
+// Molécula: Barra de filtros para la vista de usuarios y préstamos envuelta
+// en el landmark nativo <search>.
 // ---------------------------------------------------------------------------
 
 const OPCIONES_ESTADO = [
@@ -29,8 +30,7 @@ export default function BarraFiltrosUsuarios({
   totalPrestamosVisibles,
 }) {
   return (
-    <section
-      role="search"
+    <search
       aria-label="Filtrar usuarios y préstamos"
       className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col gap-4"
     >
@@ -78,6 +78,6 @@ export default function BarraFiltrosUsuarios({
           </Boton>
         )}
       </div>
-    </section>
+    </search>
   );
 }

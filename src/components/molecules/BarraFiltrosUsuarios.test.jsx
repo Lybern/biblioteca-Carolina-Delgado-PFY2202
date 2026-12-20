@@ -37,5 +37,9 @@ describe('molecules/BarraFiltrosUsuarios', () => {
     expect(
       screen.getByTestId('contador-resultados-usuarios')
     ).toHaveTextContent('1 usuario visible · 1 préstamo activo');
+    expect(document.querySelector('search')).toHaveAttribute(
+      'aria-label',
+      'Filtrar usuarios y préstamos'
+    );
   });
 });

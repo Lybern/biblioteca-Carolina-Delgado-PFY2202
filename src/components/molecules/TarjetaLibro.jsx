@@ -1,7 +1,9 @@
 import { Link } from 'react-router';
 import { COLORES_PORTADA_GENERO } from '../../constants/biblioteca';
 import { formatearFecha } from '../../utils/fechas';
+import EnlaceBoton from '../atoms/EnlaceBoton';
 import Insignia from '../atoms/Insignia';
+import BotonConsultaRapida from './BotonConsultaRapida';
 import IndicadorCopias from './IndicadorCopias';
 
 // ---------------------------------------------------------------------------
@@ -37,19 +39,11 @@ export default function TarjetaLibro({
           />
 
           {onAlternarConsultaRapida && (
-            <button
-              type="button"
-              aria-pressed={enConsultaRapida}
+            <BotonConsultaRapida
+              enConsultaRapida={enConsultaRapida}
               onClick={() => onAlternarConsultaRapida(libro)}
               data-testid={`btn-consulta-rapida-${libro.id}`}
-              className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-colors border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${
-                enConsultaRapida
-                  ? 'border-amber-300 bg-amber-400 text-indigo-950'
-                  : 'border-white/30 bg-white/10 text-white hover:bg-white/20'
-              }`}
-            >
-              {enConsultaRapida ? 'En consulta rápida' : 'Guardar consulta'}
-            </button>
+            />
           )}
         </div>
 
@@ -135,13 +129,14 @@ export default function TarjetaLibro({
         </div>
 
         <div className="mt-auto pt-2">
-          <Link
+          <EnlaceBoton
             to={construirRuta(`/libros/${libro.id}`)}
+            variant="primary"
             data-testid="ver-detalle-libro"
-            className="inline-flex w-full items-center justify-center rounded-xl bg-indigo-700 hover:bg-indigo-800 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm transition-colors no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+            className="w-full rounded-xl px-4 py-2.5 font-bold"
           >
             Ver ficha detallada
-          </Link>
+          </EnlaceBoton>
         </div>
       </div>
     </article>

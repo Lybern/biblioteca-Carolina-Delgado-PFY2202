@@ -1,5 +1,8 @@
 import { act, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { http, HttpResponse } from 'msw';
+import { REST_LIBROS_ENDPOINT } from '../config/endpoints';
+import { server } from '../mocks/server';
 import { useBibliotecaStore } from '../store/useBibliotecaStore';
 import { renderizar } from '../test/render';
 import CatalogoLibros from './CatalogoLibros';
@@ -106,5 +109,48 @@ describe('pages/CatalogoLibros (REST)', () => {
       expect(screen.queryByTestId('alerta-error')).not.toBeInTheDocument();
       expect(screen.getAllByTestId('libro-card')).toHaveLength(30);
     });
+  });
+
+  test('encuentra libros más allá del tope de 10 al buscar por texto en el backend mock', async () => {
+    const user = userEvent.setup();
+
+    renderizar(<CatalogoLibros />, { initialEntries: ['/libros'] });
+    expect(await screen.findAllByTestId('libro-card')).toHaveLength(30);
+
+    await user.click(screen.getByTestId('filtro-genero-Ficción'));
+    await waitFor(() => {
+      expect(screen.getAllByTestId('libro-card')).toHaveLength(10);
+    });
+
+    await user.type(screen.getByTestId('input-busqueda-libros'), 'La tregua');
+    await waitFor(() => {
+      expect(screen.getAllByTestId('libro-card')).toHaveLength(1);
+      expect(screen.getByTestId('libro-titulo')).toHaveTextContent('La tregua');
+    });
+  });
+
+  test('no muestra libros del género anterior cuando falla con 500 el cambio a otro género', async () => {
+    const user = userEvent.setup();
+
+    renderizar(<CatalogoLibros />, { initialEntries: ['/libros'] });
+    expect(await screen.findAllByTestId('libro-card')).toHaveLength(30);
+
+    server.use(
+      http.get(
+        REST_LIBROS_ENDPOINT,
+        () =>
+          HttpResponse.json(
+            { mensaje: 'Error interno al cambiar de género (500).' },
+            { status: 500 }
+          ),
+        { once: true }
+      )
+    );
+
+    await user.click(screen.getByTestId('filtro-genero-Historia'));
+    expect(await screen.findByTestId('alerta-error')).toHaveTextContent(
+      'Incidencia en el servicio (500)'
+    );
+    expect(screen.queryByTestId('grilla-libros')).not.toBeInTheDocument();
   });
 });

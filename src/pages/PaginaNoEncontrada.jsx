@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import EnlaceBoton from '../components/atoms/EnlaceBoton';
 import { useModoDebug } from '../hooks/useModoDebug';
 
 // ---------------------------------------------------------------------------
@@ -25,20 +25,22 @@ export default function PaginaNoEncontrada() {
       </p>
 
       <div className="mt-6 flex flex-wrap justify-center gap-3">
-        <Link
+        <EnlaceBoton
           to={construirRuta('/')}
+          variant="primary"
           data-testid="link-volver-inicio"
-          className="inline-flex items-center justify-center rounded-xl bg-indigo-700 hover:bg-indigo-800 px-5 py-2.5 text-sm font-bold text-white shadow-sm no-underline"
+          className="rounded-xl px-5 py-2.5 text-sm font-bold"
         >
           Volver al inicio
-        </Link>
-        <Link
+        </EnlaceBoton>
+        <EnlaceBoton
           to={construirRuta('/libros')}
+          variant="secondary"
           data-testid="link-404-libros"
-          className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-slate-100 hover:bg-slate-200 px-5 py-2.5 text-sm font-bold text-slate-800 no-underline"
+          className="rounded-xl px-5 py-2.5 text-sm font-bold"
         >
           Ir al catálogo de libros
-        </Link>
+        </EnlaceBoton>
       </div>
     </section>
   );

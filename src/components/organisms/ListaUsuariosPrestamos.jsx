@@ -1,4 +1,4 @@
-import Boton from '../atoms/Boton';
+import EstadoVacio from '../molecules/EstadoVacio';
 import TarjetaUsuarioPrestamo from '../molecules/TarjetaUsuarioPrestamo';
 
 // ---------------------------------------------------------------------------
@@ -12,21 +12,13 @@ export default function ListaUsuariosPrestamos({
 }) {
   if (usuarios.length === 0) {
     return (
-      <div
-        data-testid="sin-resultados-usuarios"
-        className="rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm"
-      >
-        <p className="text-sm font-semibold text-slate-600 m-0 mb-3">
-          No se encontraron usuarios o préstamos que coincidan con la búsqueda.
-        </p>
-        <Boton
-          variant="secondary"
-          onClick={onLimpiarFiltros}
-          data-testid="btn-limpiar-vacio-usuarios"
-        >
-          Limpiar filtros
-        </Boton>
-      </div>
+      <EstadoVacio
+        testId="sin-resultados-usuarios"
+        mensaje="No se encontraron usuarios o préstamos que coincidan con la búsqueda."
+        textoAccion="Limpiar filtros"
+        onAccion={onLimpiarFiltros}
+        testIdAccion="btn-limpiar-vacio-usuarios"
+      />
     );
   }
 

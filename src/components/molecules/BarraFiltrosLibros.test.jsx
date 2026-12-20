@@ -46,5 +46,9 @@ describe('molecules/BarraFiltrosLibros', () => {
     expect(screen.getByTestId('contador-resultados-libros')).toHaveTextContent(
       '10 libros listados'
     );
+    expect(document.querySelector('search')).toHaveAttribute(
+      'aria-label',
+      'Filtrar catálogo de libros'
+    );
   });
 });

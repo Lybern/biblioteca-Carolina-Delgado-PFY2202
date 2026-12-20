@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import { useQuery } from '@apollo/client/react';
-import { Link, useParams } from 'react-router';
+import { useParams } from 'react-router';
 import Boton from '../components/atoms/Boton';
+import EnlaceBoton from '../components/atoms/EnlaceBoton';
 import Insignia from '../components/atoms/Insignia';
 import AlertaError from '../components/molecules/AlertaError';
+import ControlesErrorGraphql from '../components/molecules/ControlesErrorGraphql';
 import EstadoCarga from '../components/molecules/EstadoCarga';
+import EstadoVacio from '../components/molecules/EstadoVacio';
 import ItemPrestamoLibro from '../components/molecules/ItemPrestamoLibro';
 import { OPCION_TODOS } from '../constants/biblioteca';
 import { OBTENER_DETALLE_USUARIO } from '../graphql/operaciones';
@@ -160,13 +163,13 @@ export default function DetalleUsuario() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <Link
+          <EnlaceBoton
             to={construirRuta('/usuarios')}
+            variant="secondary"
             data-testid="btn-volver-usuarios"
-            className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-slate-100 hover:bg-slate-200 px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-800 no-underline"
           >
             Volver a usuarios
-          </Link>
+          </EnlaceBoton>
 
           {!simularError && (
             <Boton
@@ -179,24 +182,14 @@ export default function DetalleUsuario() {
             </Boton>
           )}
 
-          {mostrarControlesPrueba &&
-            (simularError ? (
-              <Boton
-                variant="simulationActive"
-                onClick={limpiarSimulacionError}
-                data-testid="btn-restaurar-gql-usuario"
-              >
-                Restaurar consulta
-              </Boton>
-            ) : (
-              <Boton
-                variant="simulation"
-                onClick={activarSimulacionError}
-                data-testid="btn-simular-error-gql-usuario"
-              >
-                Simular error GraphQL
-              </Boton>
-            ))}
+          <ControlesErrorGraphql
+            mostrar={mostrarControlesPrueba}
+            simularError={simularError}
+            onSimular={activarSimulacionError}
+            onRestaurar={limpiarSimulacionError}
+            testIdSimular="btn-simular-error-gql-usuario"
+            testIdRestaurar="btn-restaurar-gql-usuario"
+          />
         </div>
       </div>
 
@@ -217,25 +210,14 @@ export default function DetalleUsuario() {
       )}
 
       {!loading && !error && !usuario && (
-        <div
-          role="alert"
-          data-testid="usuario-no-encontrado"
-          className="rounded-2xl border border-amber-300 bg-amber-50 p-6 text-sm text-amber-950 shadow-sm"
-        >
-          <h2 className="text-base font-extrabold m-0 mb-1">
-            Usuario &ldquo;{id}&rdquo; no registrado en la biblioteca
-          </h2>
-          <p className="m-0 mb-4 text-amber-900">
-            No encontramos un socio con el identificador indicado. Regresa al
-            listado general de usuarios y préstamos.
-          </p>
-          <Link
-            to={construirRuta('/usuarios')}
-            className="inline-flex items-center justify-center rounded-lg border border-amber-300 bg-white hover:bg-amber-100 px-4 py-2 text-sm font-semibold text-amber-950 no-underline"
-          >
-            Ir a usuarios y préstamos
-          </Link>
-        </div>
+        <EstadoVacio
+          tono="alerta"
+          testId="usuario-no-encontrado"
+          titulo={`Usuario “${id}” no registrado en la biblioteca`}
+          mensaje="No encontramos un socio con el identificador indicado. Regresa al listado general de usuarios y préstamos."
+          rutaAccion={construirRuta('/usuarios')}
+          textoRutaAccion="Ir a usuarios y préstamos"
+        />
       )}
 
       {!loading && !error && usuario && (

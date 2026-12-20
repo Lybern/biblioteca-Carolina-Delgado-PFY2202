@@ -30,8 +30,7 @@ export default function BarraFiltrosLibros({
   const opcionesGenero = [OPCION_TODOS, ...generos];
 
   return (
-    <section
-      role="search"
+    <search
       aria-label="Filtrar catálogo de libros"
       className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col gap-4"
     >
@@ -122,6 +121,6 @@ export default function BarraFiltrosLibros({
           </Boton>
         )}
       </div>
-    </section>
+    </search>
   );
 }

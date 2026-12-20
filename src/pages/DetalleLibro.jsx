@@ -2,9 +2,13 @@ import { useState } from 'react';
 import { useQuery } from '@apollo/client/react';
 import { Link, useParams } from 'react-router';
 import Boton from '../components/atoms/Boton';
+import EnlaceBoton from '../components/atoms/EnlaceBoton';
 import Insignia from '../components/atoms/Insignia';
 import AlertaError from '../components/molecules/AlertaError';
+import BotonConsultaRapida from '../components/molecules/BotonConsultaRapida';
+import ControlesErrorGraphql from '../components/molecules/ControlesErrorGraphql';
 import EstadoCarga from '../components/molecules/EstadoCarga';
+import EstadoVacio from '../components/molecules/EstadoVacio';
 import IndicadorCopias from '../components/molecules/IndicadorCopias';
 import { COLORES_PORTADA_GENERO } from '../constants/biblioteca';
 import { OBTENER_DETALLE_LIBRO } from '../graphql/operaciones';
@@ -49,21 +53,14 @@ function ContenidoDetalleLibro({ libro, construirRuta }) {
               </span>
             </div>
 
-            <button
-              type="button"
-              aria-pressed={enConsultaRapida}
+            <BotonConsultaRapida
+              enConsultaRapida={enConsultaRapida}
               onClick={() => alternarConsultaRapida(libro)}
+              textoActivo="Guardado en consulta rápida"
+              textoInactivo="Guardar en consulta rápida"
+              className="px-3 py-1.5"
               data-testid="btn-detalle-consulta-rapida"
-              className={`rounded-lg px-3 py-1.5 text-xs font-bold border transition-colors ${
-                enConsultaRapida
-                  ? 'border-amber-300 bg-amber-400 text-indigo-950'
-                  : 'border-white/30 bg-white/10 text-white hover:bg-white/20'
-              }`}
-            >
-              {enConsultaRapida
-                ? 'Guardado en consulta rápida'
-                : 'Guardar en consulta rápida'}
-            </button>
+            />
           </div>
 
           <h2
@@ -235,13 +232,13 @@ export default function DetalleLibro() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <Link
+          <EnlaceBoton
             to={construirRuta('/libros')}
+            variant="secondary"
             data-testid="btn-volver-libros"
-            className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-slate-100 hover:bg-slate-200 px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-800 no-underline"
           >
             Volver al catálogo
-          </Link>
+          </EnlaceBoton>
 
           {!simularError && (
             <Boton
@@ -254,24 +251,14 @@ export default function DetalleLibro() {
             </Boton>
           )}
 
-          {mostrarControlesPrueba &&
-            (simularError ? (
-              <Boton
-                variant="simulationActive"
-                onClick={limpiarSimulacionError}
-                data-testid="btn-restaurar-gql-libro"
-              >
-                Restaurar consulta
-              </Boton>
-            ) : (
-              <Boton
-                variant="simulation"
-                onClick={activarSimulacionError}
-                data-testid="btn-simular-error-gql-libro"
-              >
-                Simular error GraphQL
-              </Boton>
-            ))}
+          <ControlesErrorGraphql
+            mostrar={mostrarControlesPrueba}
+            simularError={simularError}
+            onSimular={activarSimulacionError}
+            onRestaurar={limpiarSimulacionError}
+            testIdSimular="btn-simular-error-gql-libro"
+            testIdRestaurar="btn-restaurar-gql-libro"
+          />
         </div>
       </div>
 
@@ -292,25 +279,14 @@ export default function DetalleLibro() {
       )}
 
       {!loading && !error && !libro && (
-        <div
-          role="alert"
-          data-testid="libro-no-encontrado"
-          className="rounded-2xl border border-amber-300 bg-amber-50 p-6 text-sm text-amber-950 shadow-sm"
-        >
-          <h2 className="text-base font-extrabold m-0 mb-1">
-            Libro &ldquo;{id}&rdquo; no registrado en el catálogo
-          </h2>
-          <p className="m-0 mb-4 text-amber-900">
-            No encontramos un ejemplar asociado al identificador indicado.
-            Selecciona un título disponible desde el catálogo general.
-          </p>
-          <Link
-            to={construirRuta('/libros')}
-            className="inline-flex items-center justify-center rounded-lg border border-amber-300 bg-white hover:bg-amber-100 px-4 py-2 text-sm font-semibold text-amber-950 no-underline"
-          >
-            Ir al catálogo de libros
-          </Link>
-        </div>
+        <EstadoVacio
+          tono="alerta"
+          testId="libro-no-encontrado"
+          titulo={`Libro “${id}” no registrado en el catálogo`}
+          mensaje="No encontramos un ejemplar asociado al identificador indicado. Selecciona un título disponible desde el catálogo general."
+          rutaAccion={construirRuta('/libros')}
+          textoRutaAccion="Ir al catálogo de libros"
+        />
       )}
 
       {!loading && !error && libro && (

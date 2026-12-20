@@ -65,17 +65,22 @@ export async function obtenerResumenBiblioteca({
 }
 
 /**
- * Consulta el listado de libros filtrado por género literario (máximo 10 por género)
- * vía REST (GET /api/libros?genero=...).
+ * Consulta el listado de libros filtrado por género literario (y búsqueda
+ * opcional previa al límite de 10 por género) vía REST (GET /api/libros).
  */
 export async function obtenerLibros({
   genero = OPCION_TODOS,
+  busqueda = '',
   tipoError = '',
   signal,
 } = {}) {
   const params = new URLSearchParams();
   if (genero && genero !== OPCION_TODOS) {
     params.set('genero', genero);
+  }
+  const busquedaLimpia = typeof busqueda === 'string' ? busqueda.trim() : '';
+  if (busquedaLimpia) {
+    params.set('busqueda', busquedaLimpia);
   }
   if (tipoError) {
     params.set('error', tipoError);

@@ -67,7 +67,8 @@ export const restHandlers = [
     }
 
     const genero = url.searchParams.get('genero') || OPCION_TODOS;
-    const resultado = consultarLibrosPorGenero(genero);
+    const busqueda = url.searchParams.get('busqueda') || '';
+    const resultado = consultarLibrosPorGenero(genero, busqueda);
 
     return HttpResponse.json(resultado, { status: 200 });
   }),

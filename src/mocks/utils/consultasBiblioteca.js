@@ -3,7 +3,7 @@ import {
   MAX_LIBROS_POR_GENERO,
   OPCION_TODOS,
 } from '../../constants/biblioteca';
-import { normalizarTexto } from '../../utils/texto';
+import { coincideAlgunCampo, normalizarTexto } from '../../utils/texto';
 import { LIBROS_SEMILLA } from '../data/librosSemilla';
 import { PRESTAMOS_SEMILLA } from '../data/prestamosSemilla';
 import { USUARIOS_SEMILLA } from '../data/usuariosSemilla';
@@ -58,11 +58,29 @@ export function enriquecerLibro(libro) {
 }
 
 /**
- * Filtra el catálogo por género literario aplicando siempre el tope estricto
- * de MAX_LIBROS_POR_GENERO (10) libros por cada género.
+ * Filtra el catálogo por género literario (y búsqueda opcional previa al tope)
+ * aplicando siempre el tope estricto de MAX_LIBROS_POR_GENERO (10) por género.
  */
-export function consultarLibrosPorGenero(generoSolicitado = OPCION_TODOS) {
+export function consultarLibrosPorGenero(
+  generoSolicitado = OPCION_TODOS,
+  busqueda = ''
+) {
   const generoLimpio = (generoSolicitado || OPCION_TODOS).trim();
+  const busquedaLimpia = typeof busqueda === 'string' ? busqueda.trim() : '';
+  const terminoNormalizado = normalizarTexto(busquedaLimpia);
+
+  const filtrarPorTermino = (lista) => {
+    if (!terminoNormalizado) {
+      return lista;
+    }
+    return lista.filter((libro) =>
+      coincideAlgunCampo(
+        [libro.titulo, libro.autor, libro.isbn, libro.genero, libro.editorial],
+        terminoNormalizado
+      )
+    );
+  };
+
   const esTodos =
     !generoLimpio ||
     normalizarTexto(generoLimpio) === normalizarTexto(OPCION_TODOS);
@@ -73,8 +91,11 @@ export function consultarLibrosPorGenero(generoSolicitado = OPCION_TODOS) {
         (g) => normalizarTexto(g) === normalizarTexto(generoLimpio)
       ) || generoLimpio;
 
-    const librosDelGenero = LIBROS_SEMILLA.filter(
-      (libro) => normalizarTexto(libro.genero) === normalizarTexto(generoOficial)
+    const librosDelGenero = filtrarPorTermino(
+      LIBROS_SEMILLA.filter(
+        (libro) =>
+          normalizarTexto(libro.genero) === normalizarTexto(generoOficial)
+      )
     );
 
     const librosLimitados = librosDelGenero
@@ -88,16 +109,21 @@ export function consultarLibrosPorGenero(generoSolicitado = OPCION_TODOS) {
       limitePorGenero: MAX_LIBROS_POR_GENERO,
       limiteAplicado: librosDelGenero.length > MAX_LIBROS_POR_GENERO,
       generoAplicado: generoOficial,
+      busquedaAplicada: busquedaLimpia,
       generosDisponibles: [...GENEROS_LITERARIOS],
     };
   }
 
-  // En vista "Todos", respeta un máximo de 10 libros por cada género literario
+  // En vista "Todos", aplica la búsqueda y respeta un máximo de 10 libros por género
   const librosAgrupados = [];
+  let totalCoincidentes = 0;
   let limiteAplicado = false;
 
   for (const genero of GENEROS_LITERARIOS) {
-    const delGenero = LIBROS_SEMILLA.filter((libro) => libro.genero === genero);
+    const delGenero = filtrarPorTermino(
+      LIBROS_SEMILLA.filter((libro) => libro.genero === genero)
+    );
+    totalCoincidentes += delGenero.length;
     if (delGenero.length > MAX_LIBROS_POR_GENERO) {
       limiteAplicado = true;
     }
@@ -109,10 +135,11 @@ export function consultarLibrosPorGenero(generoSolicitado = OPCION_TODOS) {
   return {
     libros: librosAgrupados,
     totalMostrados: librosAgrupados.length,
-    totalEnGenero: LIBROS_SEMILLA.length,
+    totalEnGenero: totalCoincidentes,
     limitePorGenero: MAX_LIBROS_POR_GENERO,
     limiteAplicado,
     generoAplicado: OPCION_TODOS,
+    busquedaAplicada: busquedaLimpia,
     generosDisponibles: [...GENEROS_LITERARIOS],
   };
 }

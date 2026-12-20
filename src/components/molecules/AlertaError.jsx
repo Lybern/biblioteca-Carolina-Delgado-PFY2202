@@ -1,5 +1,5 @@
-import { Link } from 'react-router';
 import Boton from '../atoms/Boton';
+import EnlaceBoton from '../atoms/EnlaceBoton';
 
 // ---------------------------------------------------------------------------
 // Molécula: Alerta accesible de contingencia diferenciada por tipo de error.
@@ -64,13 +64,13 @@ export default function AlertaError({
           )}
 
           {rutaVolver && (
-            <Link
+            <EnlaceBoton
               to={rutaVolver}
+              variant="surface"
               data-testid="link-alerta-volver"
-              className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-800 hover:bg-slate-100 no-underline"
             >
               {textoVolver}
-            </Link>
+            </EnlaceBoton>
           )}
         </div>
       </div>

@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { useCallback } from 'react';
+import { useNavigate } from 'react-router';
+import EnlaceBoton from '../components/atoms/EnlaceBoton';
 import Insignia from '../components/atoms/Insignia';
 import AlertaError from '../components/molecules/AlertaError';
 import EstadoCarga from '../components/molecules/EstadoCarga';
 import TarjetaEstadistica from '../components/molecules/TarjetaEstadistica';
 import { MAX_LIBROS_POR_GENERO } from '../constants/biblioteca';
+import { useConsultaRest } from '../hooks/useConsultaRest';
 import { useModoDebug } from '../hooks/useModoDebug';
 import { obtenerResumenBiblioteca } from '../services/bibliotecaService';
 import { useBibliotecaStore } from '../store/useBibliotecaStore';
@@ -23,49 +25,18 @@ export default function Inicio() {
     (state) => state.setGeneroSeleccionado
   );
 
-  const [intento, setIntento] = useState(0);
-  const [estadoSolicitud, setEstadoSolicitud] = useState({
-    intentoResuelto: -1,
-    resumen: null,
-    error: '',
-    codigoError: null,
-  });
+  const consultarResumen = useCallback(
+    (signal) => obtenerResumenBiblioteca({ signal }),
+    []
+  );
 
-  useEffect(() => {
-    const controlador = new AbortController();
-
-    obtenerResumenBiblioteca({ signal: controlador.signal })
-      .then((datos) => {
-        setEstadoSolicitud({
-          intentoResuelto: intento,
-          resumen: datos,
-          error: '',
-          codigoError: null,
-        });
-      })
-      .catch((err) => {
-        if (err?.name === 'AbortError') {
-          return;
-        }
-        setEstadoSolicitud((prev) => ({
-          ...prev,
-          intentoResuelto: intento,
-          error: err.message,
-          codigoError: err.status || 500,
-        }));
-      });
-
-    return () => {
-      controlador.abort();
-    };
-  }, [intento]);
-
-  const cargando = estadoSolicitud.intentoResuelto !== intento;
-  const { resumen, error, codigoError } = estadoSolicitud;
-
-  const reintentarResumen = () => {
-    setIntento((prev) => prev + 1);
-  };
+  const {
+    datos: resumen,
+    cargando,
+    error,
+    codigoError,
+    recargar: reintentarResumen,
+  } = useConsultaRest(consultarResumen, { clave: 'resumen' });
 
   const abrirGeneroEnCatalogo = (genero) => {
     setGeneroSeleccionado(genero);
@@ -91,21 +62,23 @@ export default function Inicio() {
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link
+          <EnlaceBoton
             to={construirRuta('/libros')}
+            variant="accent"
             data-testid="btn-ir-catalogo"
-            className="inline-flex items-center justify-center rounded-xl bg-amber-400 hover:bg-amber-300 px-5 py-3 text-sm font-extrabold text-indigo-950 shadow-sm transition-colors no-underline"
+            className="rounded-xl px-5 py-3 text-sm"
           >
             Explorar catálogo de libros
-          </Link>
+          </EnlaceBoton>
 
-          <Link
+          <EnlaceBoton
             to={construirRuta('/usuarios')}
+            variant="heroOutline"
             data-testid="btn-ir-usuarios"
-            className="inline-flex items-center justify-center rounded-xl border border-white/30 bg-white/10 hover:bg-white/20 px-5 py-3 text-sm font-bold text-white transition-colors no-underline"
+            className="rounded-xl px-5 py-3 text-sm"
           >
             Ver usuarios y préstamos
-          </Link>
+          </EnlaceBoton>
         </div>
       </div>
 
