@@ -17,6 +17,6 @@ describe('molecules/TarjetaEstadistica', () => {
     expect(card).toHaveTextContent('Copias disponibles');
     expect(card).toHaveTextContent('82');
     expect(card).toHaveTextContent('Ejemplares listos');
-    expect(card.className).toContain('bg-emerald-50/70');
+    expect(card.innerHTML).toContain('text-[#1E462A]');
   });
 });

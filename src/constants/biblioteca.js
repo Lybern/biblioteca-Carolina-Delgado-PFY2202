@@ -36,56 +36,65 @@ export const OPCIONES_ORDEN_LIBROS = Object.freeze([
 ]);
 
 export const ESTILOS_INSIGNIA = Object.freeze({
-  // Géneros literarios
-  Ficción: 'bg-indigo-100 text-indigo-800 border-indigo-200',
-  'Ciencia Ficción': 'bg-cyan-100 text-cyan-800 border-cyan-200',
-  Fantasía: 'bg-violet-100 text-violet-800 border-violet-200',
-  Historia: 'bg-amber-100 text-amber-900 border-amber-200',
-  Misterio: 'bg-rose-100 text-rose-800 border-rose-200',
-  Ensayo: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+  // Géneros literarios (paleta cálida de librería editorial con alto contraste)
+  Ficción: 'bg-[#F4E4D7] text-[#662D18] border-[#DFBDA7]',
+  'Ciencia Ficción': 'bg-[#E1ECEC] text-[#1D4349] border-[#BBD3D5]',
+  Fantasía: 'bg-[#F2DFE2] text-[#68232F] border-[#DDB8BF]',
+  Historia: 'bg-[#F4E7CF] text-[#694414] border-[#E0C89B]',
+  Misterio: 'bg-[#EAE4DD] text-[#3B312B] border-[#D0C4B8]',
+  Ensayo: 'bg-[#E3ECE0] text-[#284429] border-[#C1D4B8]',
 
   // Estados de préstamo
   [ESTADOS_PRESTAMO.VIGENTE]:
-    'bg-emerald-100 text-emerald-800 border-emerald-200',
+    'bg-[#E1EDE2] text-[#1E462A] border-[#BBD6BE]',
   [ESTADOS_PRESTAMO.PROXIMO_VENCIMIENTO]:
-    'bg-amber-100 text-amber-900 border-amber-200',
-  [ESTADOS_PRESTAMO.VENCIDO]: 'bg-rose-100 text-rose-800 border-rose-200',
+    'bg-[#F8E8CB] text-[#70440D] border-[#E3C48E]',
+  [ESTADOS_PRESTAMO.VENCIDO]: 'bg-[#F6DDDD] text-[#782422] border-[#E1B1AE]',
 
   // Disponibilidad de copias
-  Disponible: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-  'Sin copias': 'bg-rose-100 text-rose-800 border-rose-200',
-  Neutral: 'bg-slate-100 text-slate-700 border-slate-200',
+  Disponible: 'bg-[#E1EDE2] text-[#1E462A] border-[#BBD6BE]',
+  'Sin copias': 'bg-[#F6DDDD] text-[#782422] border-[#E1B1AE]',
+  Neutral: 'bg-[#ECE6DE] text-[#43362F] border-[#D5C9BC]',
 });
 
 export const COLORES_PORTADA_GENERO = Object.freeze({
-  Ficción: 'from-indigo-900 via-indigo-800 to-slate-900',
-  'Ciencia Ficción': 'from-cyan-900 via-sky-900 to-slate-900',
-  Fantasía: 'from-violet-900 via-purple-900 to-slate-900',
-  Historia: 'from-amber-900 via-stone-800 to-slate-900',
-  Misterio: 'from-rose-950 via-slate-900 to-slate-950',
-  Ensayo: 'from-emerald-900 via-teal-900 to-slate-900',
+  Ficción: 'from-[#6B3A26] via-[#532C1D] to-[#361C13]',
+  'Ciencia Ficción': 'from-[#2A4A52] via-[#1F383F] to-[#16262B]',
+  Fantasía: 'from-[#662D3B] via-[#4D202C] to-[#32151D]',
+  Historia: 'from-[#6D512A] via-[#533D1F] to-[#362713]',
+  Misterio: 'from-[#443C38] via-[#312B28] to-[#211D1B]',
+  Ensayo: 'from-[#3B523B] via-[#2C3F2D] to-[#1D2B1E]',
+});
+
+export const DESCRIPCION_GENERO = Object.freeze({
+  Ficción: 'Narrativa latinoamericana y novelas fundamentales',
+  'Ciencia Ficción': 'Mundos posibles, distopías y futuros especulativos',
+  Fantasía: 'Relatos míticos, reinos y aventuras atemporales',
+  Historia: 'Procesos históricos, memoria y crónicas sociales',
+  Misterio: 'Enigmas clásicos, suspenso y novela policial',
+  Ensayo: 'Pensamiento crítico, literatura y reflexión cultural',
 });
 
 export const CLASES_BASE_BOTON =
-  'inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2';
+  'inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4D30] focus-visible:ring-offset-2';
 
 export const VARIANTES_BOTON = Object.freeze({
   primary:
-    'bg-indigo-700 hover:bg-indigo-800 text-white border border-indigo-700 shadow-sm',
+    'bg-[#2C221E] hover:bg-[#43332C] text-[#FAF7F2] border border-[#2C221E]',
   secondary:
-    'bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300',
+    'bg-[#F3ECE3] hover:bg-[#E8DDD0] text-[#3A2D27] border border-[#DDD1C4]',
   surface:
-    'bg-white hover:bg-slate-100 text-slate-800 border border-slate-300',
+    'bg-white hover:bg-[#F7F2EA] text-[#3A2D27] border border-[#DDD1C4]',
   ghost:
-    'bg-transparent hover:bg-slate-100 text-slate-700 border border-transparent',
+    'bg-transparent hover:bg-[#F3ECE3] text-[#5C4B42] border border-transparent',
   accent:
-    'bg-amber-400 hover:bg-amber-300 text-indigo-950 border border-amber-400 font-extrabold shadow-sm',
+    'bg-[#9A4D30] hover:bg-[#823E24] text-[#FAF7F2] border border-[#9A4D30] font-semibold',
   heroOutline:
-    'bg-white/10 hover:bg-white/20 text-white border border-white/30 font-bold',
+    'bg-white/15 hover:bg-white/25 text-white border border-white/40 backdrop-blur-sm',
   warningOutline:
-    'bg-white hover:bg-amber-100 text-amber-950 border border-amber-300',
+    'bg-white hover:bg-[#F9EEDB] text-[#7D561E] border border-[#E5D3AF]',
   simulation:
-    'bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300',
+    'bg-[#F9F2E7] hover:bg-[#F2E4CE] text-[#7D561E] border border-[#E2CDA7]',
   simulationActive:
-    'bg-rose-600 hover:bg-rose-700 text-white border border-rose-600 shadow-sm',
+    'bg-[#8E2F2C] hover:bg-[#732320] text-white border border-[#8E2F2C]',
 });

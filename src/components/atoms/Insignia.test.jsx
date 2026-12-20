@@ -5,13 +5,13 @@ describe('atoms/Insignia', () => {
   test('aplica estilos compartidos según el tipo de género o estado', () => {
     render(<Insignia texto="Ficción" tipo="Ficción" />);
     const badge = screen.getByText('Ficción');
-    expect(badge.className).toContain('bg-indigo-100');
+    expect(badge.className).toContain('bg-[#F4E4D7]');
   });
 
   test('usa estilo Neutral cuando el tipo no existe en el mapa', () => {
     render(<Insignia texto="Personalizado" tipo="Inexistente" />);
     expect(screen.getByText('Personalizado').className).toContain(
-      'bg-slate-100'
+      'bg-[#ECE6DE]'
     );
   });
 });

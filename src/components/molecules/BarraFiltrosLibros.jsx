@@ -32,7 +32,7 @@ export default function BarraFiltrosLibros({
   return (
     <search
       aria-label="Filtrar catálogo de libros"
-      className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col gap-4"
+      className="rounded-2xl border border-[#E6DDD1] bg-white p-5 sm:p-6 shadow-sm flex flex-col gap-4"
     >
       <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
         <CampoTexto
@@ -63,7 +63,7 @@ export default function BarraFiltrosLibros({
               checked={soloDisponibles}
               onChange={(e) => onCambioSoloDisponibles(e.target.checked)}
               data-testid="checkbox-solo-disponibles"
-              className="h-4 w-4 rounded border-slate-300 text-indigo-700 focus:ring-indigo-500"
+              className="h-4 w-4 rounded border-[#D4C4B2] accent-[#9A4D30] focus:ring-[#9A4D30]"
             />
             Solo disponibles
           </label>
@@ -71,9 +71,8 @@ export default function BarraFiltrosLibros({
       </div>
 
       <div>
-        <p className="text-xs font-bold uppercase tracking-wider text-slate-500 m-0 mb-2">
-          Filtrar por género literario (máximo {MAX_LIBROS_POR_GENERO} libros
-          por género)
+        <p className="text-sm font-semibold text-[#3B2E28] m-0 mb-2.5">
+          Género literario (máximo {MAX_LIBROS_POR_GENERO} libros por género)
         </p>
         <div
           className="flex flex-wrap gap-2"
@@ -89,10 +88,10 @@ export default function BarraFiltrosLibros({
                 aria-pressed={activo}
                 onClick={() => onSeleccionarGenero(genero)}
                 data-testid={`filtro-genero-${genero}`}
-                className={`rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-bold transition-colors border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+                className={`rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-colors border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4D30] ${
                   activo
-                    ? 'border-indigo-700 bg-indigo-700 text-white shadow-sm'
-                    : 'border-slate-300 bg-slate-50 text-slate-700 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-800'
+                    ? 'border-[#2C221E] bg-[#2C221E] text-[#FAF7F2]'
+                    : 'border-[#DDD1C4] bg-[#FAF7F2] text-[#4A3B34] hover:border-[#C7A189] hover:bg-[#F3ECE3]'
                 }`}
               >
                 {genero}
@@ -102,10 +101,10 @@ export default function BarraFiltrosLibros({
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#E6DDD1]">
         <p
           data-testid="contador-resultados-libros"
-          className="text-xs sm:text-sm font-semibold text-slate-600 m-0"
+          className="text-sm font-semibold text-[#4A3B34] m-0"
         >
           {totalResultados}{' '}
           {totalResultados === 1 ? 'libro listado' : 'libros listados'}

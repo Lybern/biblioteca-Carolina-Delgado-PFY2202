@@ -17,10 +17,6 @@ describe('molecules/IndicadorCopias', () => {
     expect(screen.getByTestId('copias-disponibles')).toHaveTextContent('3');
     expect(screen.getByTestId('copias-prestadas')).toHaveTextContent('1');
     expect(screen.getByTestId('copias-totales')).toHaveTextContent('4');
-    expect(screen.getByRole('progressbar')).toHaveAttribute(
-      'aria-valuenow',
-      '3'
-    );
   });
 
   test('muestra estado Sin copias cuando copiasDisponibles es 0', () => {

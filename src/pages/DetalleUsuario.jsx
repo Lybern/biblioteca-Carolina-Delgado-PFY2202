@@ -31,19 +31,19 @@ function ContenidoDetalleUsuario({ usuario, construirRuta }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col gap-4">
+      <div className="rounded-2xl border border-[#E6DDD1] bg-white p-6 shadow-sm flex flex-col gap-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h2
                 data-testid="detalle-usuario-nombre"
-                className="text-2xl font-black text-slate-900 m-0"
+                className="font-serif text-2xl sm:text-3xl font-semibold text-[#2C221E] m-0"
               >
                 {usuario.nombre}
               </h2>
               <Insignia texto={usuario.codigoSocio} tipo="Neutral" />
             </div>
-            <p className="text-sm text-slate-600 m-0 mt-1">
+            <p className="text-sm text-[#7A685E] m-0 mt-1">
               {usuario.correo} · {usuario.telefono}
             </p>
           </div>
@@ -68,12 +68,12 @@ function ContenidoDetalleUsuario({ usuario, construirRuta }) {
 
       <section
         aria-labelledby="titulo-prestamos-usuario"
-        className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col gap-4"
+        className="rounded-2xl border border-[#E6DDD1] bg-white p-6 shadow-sm flex flex-col gap-4"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#F1EAE0]">
           <h3
             id="titulo-prestamos-usuario"
-            className="text-lg font-extrabold text-slate-900 m-0"
+            className="font-serif text-xl font-semibold text-[#2C221E] m-0"
           >
             Libros solicitados en préstamo ({prestamosVisibles.length})
           </h3>
@@ -91,10 +91,10 @@ function ContenidoDetalleUsuario({ usuario, construirRuta }) {
                   aria-pressed={estadoLocal === estado}
                   onClick={() => setEstadoLocal(estado)}
                   data-testid={`filtro-local-estado-${estado}`}
-                  className={`rounded-full px-3 py-1 text-xs font-bold border transition-colors ${
+                  className={`rounded-full px-3 py-1 text-xs font-medium border transition-colors ${
                     estadoLocal === estado
-                      ? 'border-indigo-700 bg-indigo-700 text-white'
-                      : 'border-slate-300 bg-slate-50 text-slate-700 hover:bg-indigo-50'
+                      ? 'border-[#2C221E] bg-[#2C221E] text-[#FAF7F2]'
+                      : 'border-[#DDD1C4] bg-[#FAF7F2] text-[#4A3B34] hover:bg-[#F3ECE3]'
                   }`}
                 >
                   {estado}
@@ -105,7 +105,7 @@ function ContenidoDetalleUsuario({ usuario, construirRuta }) {
         </div>
 
         {prestamosVisibles.length > 0 ? (
-          <ul className="list-none p-0 m-0 flex flex-col gap-3">
+          <ul className="list-none p-0 m-0 divide-y divide-[#F1EAE0]">
             {prestamosVisibles.map((prestamo) => (
               <ItemPrestamoLibro
                 key={prestamo.id}
@@ -152,12 +152,12 @@ export default function DetalleUsuario() {
 
   return (
     <section className="flex flex-col gap-6">
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 pb-2 border-b border-[#E6DDD1]">
         <div>
-          <span className="inline-block rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-teal-800 mb-1.5">
+          <span className="inline-block text-xs font-semibold uppercase tracking-[0.16em] text-[#9A4D30] mb-1">
             Ficha de Socio GraphQL
           </span>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 m-0">
+          <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-[#2C221E] m-0">
             Detalle de Usuario y Préstamos
           </h1>
         </div>

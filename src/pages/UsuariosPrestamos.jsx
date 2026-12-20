@@ -118,17 +118,17 @@ export default function UsuariosPrestamos() {
 
   return (
     <section className="flex flex-col gap-6">
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-2 border-b border-[#E6DDD1]">
         <div>
-          <span className="inline-block rounded-full bg-teal-50 border border-teal-200 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-teal-800 mb-2">
+          <span className="inline-block text-xs font-semibold uppercase tracking-[0.16em] text-[#9A4D30] mb-1">
             Consulta Relacional GraphQL
           </span>
-          <h1 className="text-2xl font-extrabold text-slate-900 m-0">
+          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#2C221E] m-0">
             Usuarios y Libros Prestados
           </h1>
-          <p className="text-slate-500 text-xs sm:text-sm m-0 mt-1">
-            Revisa cada usuario registrado junto con los libros solicitados en
-            préstamo, su ISBN y las fechas de préstamo y devolución.
+          <p className="text-[#7A685E] text-xs sm:text-sm m-0 mt-1.5">
+            Socios registrados junto con sus libros en préstamo, ISBN y fechas
+            de préstamo y devolución.
           </p>
         </div>
 

@@ -16,22 +16,22 @@ export default function ItemPrestamoLibro({ prestamo, construirRuta }) {
   return (
     <li
       data-testid="item-prestamo-libro"
-      className="rounded-xl border border-slate-200 bg-slate-50/80 p-4 flex flex-col gap-3"
+      className="py-4 first:pt-0 last:pb-0 flex flex-col gap-2.5"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
           <Link
             to={rutaLibro}
             data-testid="prestamo-libro-titulo"
-            className="text-sm sm:text-base font-extrabold text-indigo-900 hover:text-indigo-700 hover:underline no-underline"
+            className="font-serif text-base sm:text-lg font-semibold text-[#2C221E] hover:text-[#9A4D30] hover:underline no-underline"
           >
             {libro.titulo}
           </Link>
           <p
             data-testid="prestamo-libro-autor"
-            className="text-xs sm:text-sm text-slate-600 m-0 mt-0.5"
+            className="text-xs sm:text-sm text-[#7A685E] m-0 mt-0.5"
           >
-            Autor: <span className="font-semibold text-slate-800">{libro.autor}</span>
+            {libro.autor}
           </p>
         </div>
 
@@ -45,32 +45,32 @@ export default function ItemPrestamoLibro({ prestamo, construirRuta }) {
         </div>
       </div>
 
-      <dl className="grid grid-cols-1 sm:grid-cols-3 gap-2 m-0 text-xs">
-        <div className="rounded-lg bg-white border border-slate-200 px-3 py-2">
-          <dt className="text-slate-500 font-medium">ISBN</dt>
+      <dl className="flex flex-wrap gap-x-6 gap-y-1.5 m-0 text-sm text-[#4A3B34]">
+        <div className="flex items-baseline gap-1.5">
+          <dt className="font-medium text-[#5C4B42]">ISBN:</dt>
           <dd
             data-testid="prestamo-libro-isbn"
-            className="m-0 mt-0.5 font-mono font-bold text-slate-800"
+            className="m-0 font-mono font-semibold text-[#1F1714]"
           >
             {libro.isbn}
           </dd>
         </div>
 
-        <div className="rounded-lg bg-white border border-slate-200 px-3 py-2">
-          <dt className="text-slate-500 font-medium">Fecha de préstamo</dt>
+        <div className="flex items-baseline gap-1.5">
+          <dt className="font-medium text-[#5C4B42]">Préstamo:</dt>
           <dd
             data-testid="prestamo-fecha-inicio"
-            className="m-0 mt-0.5 font-bold text-slate-800"
+            className="m-0 font-semibold text-[#1F1714]"
           >
             {formatearFecha(fechaPrestamo)}
           </dd>
         </div>
 
-        <div className="rounded-lg bg-white border border-slate-200 px-3 py-2">
-          <dt className="text-slate-500 font-medium">Fecha de devolución</dt>
+        <div className="flex items-baseline gap-1.5">
+          <dt className="font-medium text-[#5C4B42]">Devolución:</dt>
           <dd
             data-testid="prestamo-fecha-devolucion"
-            className="m-0 mt-0.5 font-bold text-slate-800"
+            className="m-0 font-semibold text-[#1F1714]"
           >
             {formatearFecha(fechaDevolucion)}
           </dd>

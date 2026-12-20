@@ -15,23 +15,23 @@ export default function TarjetaUsuarioPrestamo({
   return (
     <article
       data-testid="usuario-card"
-      className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm flex flex-col gap-4"
+      className="rounded-2xl border border-[#E6DDD1] bg-white p-5 sm:p-6 shadow-sm flex flex-col gap-5"
     >
-      <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+      <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#F1EAE0]">
         <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-lg font-extrabold text-slate-900 m-0">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h2 className="font-serif text-xl font-semibold text-[#2C221E] m-0">
               <Link
                 to={construirRuta(`/usuarios/${usuario.id}`)}
                 data-testid="usuario-nombre"
-                className="text-slate-900 hover:text-indigo-700 hover:underline no-underline"
+                className="text-[#2C221E] hover:text-[#9A4D30] hover:underline no-underline"
               >
                 {usuario.nombre}
               </Link>
             </h2>
             <Insignia texto={usuario.codigoSocio} tipo="Neutral" />
           </div>
-          <p className="text-xs sm:text-sm text-slate-500 m-0 mt-1">
+          <p className="text-xs sm:text-sm text-[#7A685E] m-0 mt-1">
             {usuario.correo} · {usuario.telefono}
           </p>
         </div>
@@ -49,7 +49,7 @@ export default function TarjetaUsuarioPrestamo({
           <Link
             to={construirRuta(`/usuarios/${usuario.id}`)}
             data-testid="ver-detalle-usuario"
-            className="rounded-lg border border-slate-300 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 px-3 py-1.5 text-xs font-bold text-slate-700 hover:text-indigo-800 transition-colors no-underline"
+            className="rounded-full border border-[#DDD1C4] bg-[#FAF7F2] hover:bg-[#F2E6DA] hover:border-[#C7A189] px-3.5 py-1 text-xs font-medium text-[#3B2E28] hover:text-[#7A3B23] transition-colors no-underline"
           >
             Ver ficha
           </Link>
@@ -57,7 +57,7 @@ export default function TarjetaUsuarioPrestamo({
       </div>
 
       {prestamos.length > 0 ? (
-        <ul className="list-none p-0 m-0 flex flex-col gap-3">
+        <ul className="list-none p-0 m-0 divide-y divide-[#F1EAE0]">
           {prestamos.map((prestamo) => (
             <ItemPrestamoLibro
               key={prestamo.id}
@@ -69,7 +69,7 @@ export default function TarjetaUsuarioPrestamo({
       ) : (
         <p
           data-testid="usuario-sin-prestamos"
-          className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 text-center text-xs sm:text-sm italic text-slate-500 m-0"
+          className="text-xs sm:text-sm italic text-[#8C7A70] m-0 py-2"
         >
           Este usuario no mantiene libros en préstamo actualmente.
         </p>

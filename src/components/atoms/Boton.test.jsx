@@ -24,6 +24,6 @@ describe('atoms/Boton', () => {
 
     const boton = screen.getByRole('button', { name: 'Bloqueado' });
     expect(boton).toBeDisabled();
-    expect(boton.className).toContain('bg-indigo-700');
+    expect(boton.className).toContain('bg-[#2C221E]');
   });
 });

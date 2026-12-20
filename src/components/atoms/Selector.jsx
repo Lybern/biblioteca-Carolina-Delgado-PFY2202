@@ -16,7 +16,7 @@ export default function Selector({
       {label && (
         <label
           htmlFor={id}
-          className="text-xs font-bold text-slate-700 tracking-wide"
+          className="text-sm font-semibold text-[#3B2E28]"
         >
           {label}
         </label>
@@ -25,7 +25,7 @@ export default function Selector({
         id={id}
         value={value}
         onChange={onChange}
-        className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm transition-colors focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+        className="w-full rounded-xl border border-[#DDD1C4] bg-[#FCFBF9] px-3 py-2.5 text-sm text-[#2C221E] transition-colors focus:border-[#9A4D30] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#9A4D30]/20"
         {...props}
       >
         {opciones.map((opcion) => (

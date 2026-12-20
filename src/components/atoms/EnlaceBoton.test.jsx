@@ -12,7 +12,7 @@ describe('atoms/EnlaceBoton', () => {
 
     const enlace = screen.getByRole('link', { name: 'Explorar catálogo' });
     expect(enlace).toHaveAttribute('href', '/libros');
-    expect(enlace.className).toContain('bg-amber-400');
+    expect(enlace.className).toContain('bg-[#9A4D30]');
   });
 
   test('usa primary como variante de respaldo ante variante desconocida', () => {
@@ -23,6 +23,6 @@ describe('atoms/EnlaceBoton', () => {
     );
 
     const enlace = screen.getByRole('link', { name: 'Ver socios' });
-    expect(enlace.className).toContain('bg-indigo-700');
+    expect(enlace.className).toContain('bg-[#2C221E]');
   });
 });

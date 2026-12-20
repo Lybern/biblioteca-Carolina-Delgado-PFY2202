@@ -1,32 +1,36 @@
 // ---------------------------------------------------------------------------
-// Molécula: Tarjeta de indicador clave (KPI) para el panel de inicio.
+// Molécula: Indicador editorial sobrio para la franja de cifras en portada.
 // ---------------------------------------------------------------------------
 
 const TONOS = {
-  indigo: 'border-indigo-200 bg-indigo-50/70 text-indigo-950',
-  emerald: 'border-emerald-200 bg-emerald-50/70 text-emerald-950',
-  amber: 'border-amber-200 bg-amber-50/70 text-amber-950',
-  slate: 'border-slate-200 bg-white text-slate-900',
+  espresso: 'text-[#1F1714]',
+  emerald: 'text-[#1E462A]',
+  terracota: 'text-[#7C361D]',
+  stone: 'text-[#3B2E28]',
 };
 
 export default function TarjetaEstadistica({
   etiqueta,
   valor,
   detalle,
-  tono = 'slate',
+  tono = 'espresso',
   testId,
 }) {
+  const colorValor = TONOS[tono] || TONOS.espresso;
+
   return (
     <article
       data-testid={testId}
-      className={`rounded-2xl border p-5 shadow-sm ${TONOS[tono] || TONOS.slate}`}
+      className="px-5 py-5 sm:px-6 sm:py-6 flex flex-col justify-between"
     >
-      <p className="text-xs font-bold uppercase tracking-wider opacity-75 m-0">
-        {etiqueta}
+      <p className="text-sm font-semibold text-[#4A3B34] m-0">{etiqueta}</p>
+      <p
+        className={`mt-1.5 font-serif text-4xl font-bold tracking-tight m-0 ${colorValor}`}
+      >
+        {valor}
       </p>
-      <p className="mt-2 text-3xl font-black tracking-tight m-0">{valor}</p>
       {detalle && (
-        <p className="mt-1.5 text-xs opacity-80 leading-relaxed m-0">
+        <p className="mt-1.5 text-sm text-[#57473E] leading-relaxed m-0">
           {detalle}
         </p>
       )}

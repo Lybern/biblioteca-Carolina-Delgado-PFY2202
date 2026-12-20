@@ -11,7 +11,7 @@ export default function Spinner({ tamano = 'md' }) {
 
   return (
     <svg
-      className={`animate-spin text-indigo-700 flex-shrink-0 ${dimensiones[tamano] || dimensiones.md}`}
+      className={`animate-spin text-[#9A4D30] flex-shrink-0 ${dimensiones[tamano] || dimensiones.md}`}
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
       viewBox="0 0 24 24"

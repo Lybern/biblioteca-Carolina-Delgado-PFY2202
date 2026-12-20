@@ -26,8 +26,8 @@ export default function EstadoVacio({
       data-testid={testId}
       className={
         esAlerta
-          ? 'rounded-2xl border border-amber-300 bg-amber-50 p-6 text-sm text-amber-950 shadow-sm'
-          : 'rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm'
+          ? 'rounded-2xl border border-[#E5D3AF] bg-[#FBF4E6] p-6 text-sm text-[#6B4A1A]'
+          : 'rounded-2xl border border-[#E6DDD1] bg-white p-8 text-center'
       }
     >
       {titulo && (

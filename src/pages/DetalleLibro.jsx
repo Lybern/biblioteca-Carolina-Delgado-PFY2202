@@ -38,9 +38,9 @@ function ContenidoDetalleLibro({ libro, construirRuta }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-2xl border border-[#E6DDD1] bg-white shadow-sm">
         <div
-          className={`bg-gradient-to-r ${gradiente} p-6 sm:p-8 text-white flex flex-col gap-3`}
+          className={`bg-gradient-to-br ${gradiente} p-6 sm:p-8 text-[#FAF7F2] flex flex-col gap-3 border-l-[6px] border-black/25`}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
@@ -65,13 +65,13 @@ function ContenidoDetalleLibro({ libro, construirRuta }) {
 
           <h2
             data-testid="detalle-libro-titulo"
-            className="text-2xl sm:text-3xl font-black m-0 text-white"
+            className="font-serif text-2xl sm:text-4xl font-semibold m-0 text-[#FAF7F2]"
           >
             {libro.titulo}
           </h2>
           <p
             data-testid="detalle-libro-autor"
-            className="text-sm sm:text-base text-slate-200 m-0"
+            className="text-sm sm:text-base text-[#E8DDD0] m-0"
           >
             {libro.autor} · Editorial {libro.editorial}
           </p>
@@ -102,17 +102,17 @@ function ContenidoDetalleLibro({ libro, construirRuta }) {
 
       <section
         aria-labelledby="titulo-prestatarios-libro"
-        className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col gap-4"
+        className="rounded-2xl border border-[#E6DDD1] bg-white p-6 shadow-sm flex flex-col gap-4"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#F1EAE0]">
           <div>
             <h3
               id="titulo-prestatarios-libro"
-              className="text-lg font-extrabold text-slate-900 m-0"
+              className="font-serif text-xl font-semibold text-[#2C221E] m-0"
             >
               Usuarios con copias actualmente prestadas ({prestatarios.length})
             </h3>
-            <p className="text-xs sm:text-sm text-slate-500 m-0 mt-0.5">
+            <p className="text-xs sm:text-sm text-[#7A685E] m-0 mt-0.5">
               Información sincronizada con el registro general de préstamos.
             </p>
           </div>
@@ -137,17 +137,17 @@ function ContenidoDetalleLibro({ libro, construirRuta }) {
               <li
                 key={prestatario.prestamoId}
                 data-testid="detalle-prestatario-card"
-                className="rounded-xl border border-slate-200 bg-slate-50 p-4 flex flex-col gap-2"
+                className="rounded-xl border border-[#EFE7DC] bg-[#FAF7F2] p-4 flex flex-col gap-2"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <Link
                       to={construirRuta(`/usuarios/${prestatario.usuarioId}`)}
-                      className="text-sm sm:text-base font-extrabold text-indigo-900 hover:underline no-underline"
+                      className="font-serif text-base font-semibold text-[#2C221E] hover:text-[#9A4D30] hover:underline no-underline"
                     >
                       {prestatario.nombreUsuario}
                     </Link>
-                    <p className="text-xs text-slate-500 m-0">
+                    <p className="text-xs text-[#7A685E] m-0">
                       Socio {prestatario.codigoSocio}
                     </p>
                   </div>
@@ -160,7 +160,7 @@ function ContenidoDetalleLibro({ libro, construirRuta }) {
                 {mostrarContacto && (
                   <p
                     data-testid="contacto-prestatario"
-                    className="rounded-lg bg-indigo-50 border border-indigo-100 px-3 py-1.5 text-xs font-medium text-indigo-950 m-0"
+                    className="rounded-lg bg-white border border-[#E6DDD1] px-3 py-1.5 text-xs font-medium text-[#3B2E28] m-0"
                   >
                     Correo: {prestatario.correo}
                   </p>
@@ -221,12 +221,12 @@ export default function DetalleLibro() {
 
   return (
     <section className="flex flex-col gap-6">
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 pb-2 border-b border-[#E6DDD1]">
         <div>
-          <span className="inline-block rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-teal-800 mb-1.5">
+          <span className="inline-block text-xs font-semibold uppercase tracking-[0.16em] text-[#9A4D30] mb-1">
             Ficha Técnica GraphQL
           </span>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 m-0">
+          <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-[#2C221E] m-0">
             Detalle del Libro y Copias Prestadas
           </h1>
         </div>

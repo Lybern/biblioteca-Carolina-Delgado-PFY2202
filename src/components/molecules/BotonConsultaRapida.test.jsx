@@ -28,6 +28,6 @@ describe('molecules/BotonConsultaRapida', () => {
       name: 'Guardado en consulta rápida',
     });
     expect(boton).toHaveAttribute('aria-pressed', 'true');
-    expect(boton.className).toContain('bg-amber-400');
+    expect(boton.className).toContain('bg-[#FAF7F2]');
   });
 });

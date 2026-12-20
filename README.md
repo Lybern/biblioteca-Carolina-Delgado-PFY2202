@@ -44,6 +44,7 @@ biblioteca-Carolina-Delgado-PFY2202/
 │   ├── e2e/biblioteca.cy.js                 # Suite de 9 pruebas E2E independientes
 │   └── support/e2e.js                       # Recolector nativo de cobertura Istanbul
 ├── public/
+│   ├── biblioteca-hero.jpg                  # Fotografía editorial cálida de portada
 │   ├── favicon.svg                          # Logotipo SVG propio de la biblioteca
 │   └── mockServiceWorker.js                 # Service Worker generado por MSW
 ├── src/
@@ -117,9 +118,9 @@ El store `src/store/useBibliotecaStore.js` utiliza el middleware `persist` de Zu
 
 ## Diseño Responsivo (3 Cortes con Tailwind CSS)
 
-* **Móvil (`< 640px`):** diseño apilado en 1 columna (`grid-cols-1`), navegación superior compacta y tarjetas adaptadas a pantallas pequeñas (verificado en Cypress a `390 × 844`).
-* **Tablet (`640px – 1024px`):** menú de navegación horizontal en 3 columnas (`sm:grid-cols-3`) y catálogo en 2 columnas (`md:grid-cols-2`).
-* **Escritorio (`> 1024px`):** contenedor centrado (`max-w-7xl`), barra lateral fija de `w-64` (`lg:flex-row`) y catálogo en 3 columnas (`xl:grid-cols-3`).
+* **Móvil (`< 640px`):** diseño apilado en 1 columna (`grid-cols-1`), barra de navegación superior adaptable y tarjetas editoriales ajustadas a pantallas pequeñas (verificado en Cypress a `390 × 844`).
+* **Tablet (`640px – 1024px`):** navegación superior horizontal, grilla de géneros y catálogo en 2 columnas (`sm:grid-cols-2` / `md:grid-cols-2`).
+* **Escritorio (`> 1024px`):** contenedor editorial centrado (`max-w-6xl`), navegación superior con estantería rápida desplegable y catálogo en 3 columnas (`xl:grid-cols-3`).
 
 ---
 
@@ -132,10 +133,10 @@ El store `src/store/useBibliotecaStore.js` utiliza el middleware `persist` de Zu
 
 | Métrica Unitaria | Cobertura Alcanzada | Umbral Configurado |
 | :--- | ---: | ---: |
-| Sentencias (`Stmts`) | **98,55 %** | >= 90 % |
+| Sentencias (`Stmts`) | **98,56 %** | >= 90 % |
 | Funciones (`Funcs`) | **98,72 %** | >= 90 % |
-| Líneas (`Lines`) | **98,48 %** | >= 90 % |
-| Ramas (`Branch`) | **92,06 %** | >= 80 % |
+| Líneas (`Lines`) | **98,49 %** | >= 90 % |
+| Ramas (`Branch`) | **91,78 %** | >= 80 % |
 
 ### 2. Pruebas End-to-End (`npm run cy:coverage`)
 * **Herramientas:** Cypress 16 + `start-server-and-test` + instrumentación condicional Istanbul en fase `pre` (`istanbul-lib-instrument` + `nyc`).
@@ -144,10 +145,10 @@ El store `src/store/useBibliotecaStore.js` utiliza el middleware `persist` de Zu
 
 | Métrica E2E (Cypress + NYC) | Cobertura Alcanzada | Umbral Configurado |
 | :--- | ---: | ---: |
-| Sentencias (`Stmts`) | **91,08 %** | >= 50 % |
+| Sentencias (`Stmts`) | **91,14 %** | >= 50 % |
 | Funciones (`Funcs`) | **92,35 %** | >= 50 % |
-| Líneas (`Lines`) | **91,16 %** | >= 50 % |
-| Ramas (`Branch`) | **77,16 %** | >= 50 % |
+| Líneas (`Lines`) | **91,22 %** | >= 50 % |
+| Ramas (`Branch`) | **76,81 %** | >= 50 % |
 
 ---
 

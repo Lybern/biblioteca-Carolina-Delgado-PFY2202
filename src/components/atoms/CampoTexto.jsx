@@ -21,7 +21,7 @@ export default function CampoTexto({
           className={
             ocultarLabel
               ? 'sr-only'
-              : 'text-xs font-bold text-slate-700 tracking-wide'
+              : 'text-sm font-semibold text-[#3B2E28]'
           }
         >
           {label}
@@ -33,7 +33,7 @@ export default function CampoTexto({
         value={value}
         onChange={onChange}
         placeholder={placeholder}
-        className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-sm transition-colors focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+        className="w-full rounded-xl border border-[#DDD1C4] bg-[#FCFBF9] px-3.5 py-2.5 text-sm text-[#2C221E] placeholder:text-[#A39389] transition-colors focus:border-[#9A4D30] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#9A4D30]/20"
         {...props}
       />
     </div>

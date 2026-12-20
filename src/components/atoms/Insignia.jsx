@@ -15,7 +15,7 @@ export default function Insignia({
 
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-bold leading-5 ${estilos} ${className}`.trim()}
+      className={`inline-flex items-center whitespace-nowrap rounded-full border px-3 py-0.5 text-xs sm:text-sm font-semibold leading-5 ${estilos} ${className}`.trim()}
       {...props}
     >
       {texto}

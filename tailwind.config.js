@@ -5,13 +5,14 @@ export default {
     extend: {
       fontFamily: {
         sans: [
-          'Inter',
+          '"DM Sans"',
           'system-ui',
           '-apple-system',
           'Segoe UI',
           'Roboto',
           'sans-serif',
         ],
+        serif: ['Fraunces', 'Georgia', 'Cambria', '"Times New Roman"', 'serif'],
       },
     },
   },

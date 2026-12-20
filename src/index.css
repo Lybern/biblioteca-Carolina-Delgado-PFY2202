@@ -9,9 +9,9 @@
 
   body {
     margin: 0;
-    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    background-color: #f8fafc;
-    color: #0f172a;
+    font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background-color: #faf7f2;
+    color: #2c221e;
     -webkit-font-smoothing: antialiased;
   }
 }

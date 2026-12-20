@@ -24,7 +24,7 @@ export default function GrillaLibros({
         <div
           role="note"
           data-testid="aviso-limite-genero"
-          className="rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-3 text-xs sm:text-sm font-medium text-indigo-950"
+          className="rounded-xl border border-[#E4C9B8] bg-[#F6ECE3] px-4 py-3 text-xs sm:text-sm font-medium text-[#5A3222]"
         >
           {generoAplicado === OPCION_TODOS ? (
             <>

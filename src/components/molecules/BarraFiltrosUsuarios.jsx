@@ -32,7 +32,7 @@ export default function BarraFiltrosUsuarios({
   return (
     <search
       aria-label="Filtrar usuarios y préstamos"
-      className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col gap-4"
+      className="rounded-2xl border border-[#E6DDD1] bg-white p-5 sm:p-6 shadow-sm flex flex-col gap-4"
     >
       <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
         <CampoTexto
@@ -57,10 +57,10 @@ export default function BarraFiltrosUsuarios({
         />
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#E6DDD1]">
         <p
           data-testid="contador-resultados-usuarios"
-          className="text-xs sm:text-sm font-semibold text-slate-600 m-0"
+          className="text-sm font-semibold text-[#4A3B34] m-0"
         >
           {totalUsuarios}{' '}
           {totalUsuarios === 1 ? 'usuario visible' : 'usuarios visibles'} ·{' '}

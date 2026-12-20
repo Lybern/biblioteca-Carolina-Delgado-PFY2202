@@ -1,18 +1,21 @@
 import { useCallback } from 'react';
 import { useNavigate } from 'react-router';
 import EnlaceBoton from '../components/atoms/EnlaceBoton';
-import Insignia from '../components/atoms/Insignia';
 import AlertaError from '../components/molecules/AlertaError';
 import EstadoCarga from '../components/molecules/EstadoCarga';
 import TarjetaEstadistica from '../components/molecules/TarjetaEstadistica';
-import { MAX_LIBROS_POR_GENERO } from '../constants/biblioteca';
+import {
+  COLORES_PORTADA_GENERO,
+  DESCRIPCION_GENERO,
+  MAX_LIBROS_POR_GENERO,
+} from '../constants/biblioteca';
 import { useConsultaRest } from '../hooks/useConsultaRest';
 import { useModoDebug } from '../hooks/useModoDebug';
 import { obtenerResumenBiblioteca } from '../services/bibliotecaService';
 import { useBibliotecaStore } from '../store/useBibliotecaStore';
 
 // ---------------------------------------------------------------------------
-// Página: Portada y Panel General de la Biblioteca "Lecturas para Todos".
+// Página: Portada Editorial de la Biblioteca "Lecturas para Todos".
 // Entrada directa sin login. Consulta el resumen global vía REST (GET /api/resumen)
 // con cancelación mediante AbortController y ofrece accesos rápidos por género
 // literario sincronizados con el estado global de Zustand.
@@ -44,41 +47,55 @@ export default function Inicio() {
   };
 
   return (
-    <section className="flex flex-col gap-6">
-      <div className="rounded-3xl bg-gradient-to-br from-indigo-950 via-indigo-900 to-slate-900 p-6 sm:p-8 text-white shadow-md border border-indigo-800/50">
-        <span className="inline-block rounded-full bg-amber-400/20 border border-amber-300/40 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-200 mb-3">
-          Portal de Consulta Directa
-        </span>
+    <section className="flex flex-col gap-10">
+      <div className="relative overflow-hidden rounded-3xl bg-[#2C221E] text-[#FAF7F2] min-h-[300px] sm:min-h-[340px] flex items-end shadow-sm">
+        <img
+          src={`${import.meta.env.BASE_URL}biblioteca-hero.jpg`}
+          alt="Interior cálido de la biblioteca Lecturas para Todos con estanterías de madera y libros"
+          width="1344"
+          height="756"
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#1F1612]/90 via-[#251A15]/75 to-[#1F1612]/25"
+        />
 
-        <h1 className="text-2xl sm:text-4xl font-black tracking-tight m-0 text-white">
-          Biblioteca &ldquo;Lecturas para Todos&rdquo;
-        </h1>
+        <div className="relative z-10 p-7 sm:p-11 max-w-2xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E6B89C] m-0 mb-2.5">
+            Biblioteca comunitaria · Acceso directo
+          </p>
 
-        <p className="mt-3 max-w-2xl text-sm sm:text-base text-indigo-100 leading-relaxed m-0">
-          Consulta en tiempo real la colección filtrada por género literario
-          (hasta {MAX_LIBROS_POR_GENERO} títulos por género), verifica la
-          disponibilidad exacta de copias y revisa los préstamos vigentes por
-          cada usuario sin necesidad de iniciar sesión.
-        </p>
+          <h1 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight leading-tight m-0 text-[#FAF7F2]">
+            Biblioteca &ldquo;Lecturas para Todos&rdquo;
+          </h1>
 
-        <div className="mt-6 flex flex-wrap gap-3">
-          <EnlaceBoton
-            to={construirRuta('/libros')}
-            variant="accent"
-            data-testid="btn-ir-catalogo"
-            className="rounded-xl px-5 py-3 text-sm"
-          >
-            Explorar catálogo de libros
-          </EnlaceBoton>
+          <p className="mt-3.5 text-sm sm:text-base text-[#EFE6DC] leading-relaxed m-0 max-w-xl">
+            Explora nuestra colección por género literario (hasta{' '}
+            {MAX_LIBROS_POR_GENERO} títulos por género), revisa la
+            disponibilidad de ejemplares y consulta los préstamos vigentes.
+          </p>
 
-          <EnlaceBoton
-            to={construirRuta('/usuarios')}
-            variant="heroOutline"
-            data-testid="btn-ir-usuarios"
-            className="rounded-xl px-5 py-3 text-sm"
-          >
-            Ver usuarios y préstamos
-          </EnlaceBoton>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <EnlaceBoton
+              to={construirRuta('/libros')}
+              variant="accent"
+              data-testid="btn-ir-catalogo"
+              className="px-6 py-2.5 text-sm"
+            >
+              Explorar catálogo
+            </EnlaceBoton>
+
+            <EnlaceBoton
+              to={construirRuta('/usuarios')}
+              variant="heroOutline"
+              data-testid="btn-ir-usuarios"
+              className="px-6 py-2.5 text-sm"
+            >
+              Usuarios y préstamos
+            </EnlaceBoton>
+          </div>
         </div>
       </div>
 
@@ -99,83 +116,115 @@ export default function Inicio() {
         <>
           <div
             data-testid="resumen-estadisticas"
-            className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"
+            className="rounded-2xl border border-[#E6DDD1] bg-white grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#EFE7DC]"
           >
             <TarjetaEstadistica
               etiqueta="Títulos en colección"
               valor={resumen.totalLibros}
-              detalle={`Distribuidos en ${resumen.generosDisponibles.length} géneros literarios`}
-              tono="indigo"
+              detalle={`En ${resumen.generosDisponibles.length} géneros literarios`}
+              tono="espresso"
               testId="kpi-total-libros"
             />
             <TarjetaEstadistica
               etiqueta="Copias disponibles"
               valor={resumen.copiasDisponibles}
-              detalle={`De un total de ${resumen.totalCopias} ejemplares físicos`}
+              detalle={`De ${resumen.totalCopias} ejemplares en sala`}
               tono="emerald"
               testId="kpi-copias-disponibles"
             />
             <TarjetaEstadistica
               etiqueta="Copias prestadas"
               valor={resumen.copiasPrestadas}
-              detalle={`${resumen.totalPrestamosActivos} préstamos registrados actualmente`}
-              tono="amber"
+              detalle={`${resumen.totalPrestamosActivos} préstamos activos`}
+              tono="terracota"
               testId="kpi-copias-prestadas"
             />
             <TarjetaEstadistica
               etiqueta="Socios con préstamos"
               valor={`${resumen.usuariosConPrestamosActivos} / ${resumen.totalUsuarios}`}
-              detalle="Usuarios con libros actualmente en circulación"
-              tono="slate"
+              detalle="Lectores con ejemplares en préstamo"
+              tono="stone"
               testId="kpi-usuarios-activos"
             />
           </div>
 
-          <section
-            aria-labelledby="titulo-generos-inicio"
-            className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <section aria-labelledby="titulo-generos-inicio">
+            <div className="flex flex-wrap items-end justify-between gap-2 mb-6">
               <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9A4D30] m-0 mb-1">
+                  Estanterías temáticas
+                </p>
                 <h2
                   id="titulo-generos-inicio"
-                  className="text-lg font-extrabold text-slate-900 m-0"
+                  className="font-serif text-2xl sm:text-3xl font-semibold text-[#2C221E] m-0"
                 >
                   Explorar por género literario
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-500 m-0 mt-0.5">
-                  Selecciona un género para filtrar el catálogo (máximo{' '}
-                  {resumen.maxLibrosPorGenero} libros mostrados por género).
-                </p>
               </div>
+              <p className="text-xs sm:text-sm text-[#7A685E] m-0">
+                Máximo {resumen.maxLibrosPorGenero} títulos listados por género
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {resumen.conteoPorGenero.map((item) => (
-                <button
-                  key={item.genero}
-                  type="button"
-                  onClick={() => abrirGeneroEnCatalogo(item.genero)}
-                  data-testid={`acceso-genero-${item.genero}`}
-                  className="text-left rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 p-4 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-                >
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <Insignia texto={item.genero} tipo={item.genero} />
-                    <span className="text-xs font-bold text-slate-600">
-                      {item.totalLibros} títulos
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-600 m-0">
-                    <strong className="text-emerald-700">
-                      {item.copiasDisponibles} disponibles
-                    </strong>{' '}
-                    ·{' '}
-                    <strong className="text-amber-800">
-                      {item.copiasPrestadas} prestadas
-                    </strong>
-                  </p>
-                </button>
-              ))}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {resumen.conteoPorGenero.map((item) => {
+                const portada =
+                  COLORES_PORTADA_GENERO[item.genero] ||
+                  COLORES_PORTADA_GENERO.Ficción;
+                const descripcion =
+                  DESCRIPCION_GENERO[item.genero] ||
+                  'Selección curada del catálogo general';
+
+                return (
+                  <button
+                    key={item.genero}
+                    type="button"
+                    onClick={() => abrirGeneroEnCatalogo(item.genero)}
+                    data-testid={`acceso-genero-${item.genero}`}
+                    className="group text-left rounded-2xl border border-[#E6DDD1] bg-white hover:border-[#C7A189] hover:shadow-md p-5 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4D30] flex gap-4 items-start"
+                  >
+                    <div
+                      aria-hidden="true"
+                      className={`h-16 w-12 flex-shrink-0 rounded-md rounded-l-sm bg-gradient-to-br ${portada} shadow-sm border-l-4 border-black/25 flex items-end p-1.5`}
+                    >
+                      <span className="h-0.5 w-full bg-[#F5E6D3]/60 rounded-full" />
+                    </div>
+
+                    <div className="flex-1 min-w-0 flex flex-col gap-1.5">
+                      <div className="flex items-baseline justify-between gap-2">
+                        <span className="font-serif text-xl font-semibold text-[#1F1714] group-hover:text-[#7C361D] transition-colors">
+                          {item.genero}
+                        </span>
+                        <span className="text-sm font-semibold text-[#4A3B34] flex-shrink-0">
+                          {item.totalLibros} títulos
+                        </span>
+                      </div>
+
+                      <p className="text-sm text-[#57473E] leading-relaxed m-0">
+                        {descripcion}
+                      </p>
+
+                      <div className="mt-2 pt-2.5 border-t border-[#E6DDD1] flex items-center justify-between gap-2 text-sm">
+                        <span className="text-[#4A3B34]">
+                          <strong className="font-bold text-[#1E462A]">
+                            {item.copiasDisponibles} disp.
+                          </strong>{' '}
+                          ·{' '}
+                          <strong className="font-bold text-[#7C361D]">
+                            {item.copiasPrestadas} prest.
+                          </strong>
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="font-semibold text-[#7C361D] group-hover:translate-x-0.5 transition-transform"
+                        >
+                          Abrir →
+                        </span>
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </section>
         </>
